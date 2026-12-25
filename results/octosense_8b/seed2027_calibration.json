@@ -1,0 +1,4052 @@
+{
+  "B1": {
+    "1": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 354,
+        "active_regime_histogram": {
+          "aux_sensor_fault_shuffle": 41,
+          "clean_concordant": 114,
+          "cross_modal_conflict": 45,
+          "dark_low_light_rgb": 78,
+          "local_glare_rgb": 96,
+          "raw_sensor_fault_aux": 40,
+          "whiteout_glare_fog_rgb": 66
+        },
+        "adapter_training_mode": "legacy_mixed_dream",
+        "detached_shell_epochs": 0,
+        "detached_shell_micro_steps": 0,
+        "fault_or_conflict_adapter_micro_steps": 126,
+        "mixed_dream_micro_steps": 480,
+        "reliability_head_total_params": 387,
+        "shell_regime_histogram": {},
+        "shell_stop_grad_verified": false,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "legacy_mixed_dream",
+      "applied": true,
+      "aux_safety_floor_mode": "none",
+      "aux_safety_floor_ratio": null,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 145,
+        "aux_token_head": 0,
+        "ortho_slot": 0,
+        "peer_head": 97,
+        "rgb_head": 145,
+        "rgb_token_head": 0
+      },
+      "calibration_anchor_mode": "self_clean_ref",
+      "calibration_pool_mode": "external_disjoint_train_bags",
+      "descriptor_schema": {
+        "aux_token_dim": 0,
+        "peer_agreement_dim": 2,
+        "rgb_token_dim": 0,
+        "stream_intrinsic_dim": 4,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": false
+      },
+      "disjoint_split": true,
+      "effective_aux_safety_floor": 0.35,
+      "effective_clean_anchor_for_floor": null,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "none",
+      "heads": {
+        "aux": {
+          "active": true,
+          "after": {
+            "brier": 0.075115,
+            "ece": 0.001965,
+            "nll": 0.609022
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.075124,
+            "ece": 0.007516,
+            "nll": 0.609045
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.315219,
+          "effective_clean_anchor": 0.315219,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": 0.005704,
+          "n_calib_points": 192,
+          "platt_after": {
+            "brier": 0.075115,
+            "ece": 0.001965,
+            "nll": 0.609022
+          },
+          "platt_q05_q95": [
+            0.274365,
+            0.332364
+          ],
+          "raw_before": {
+            "brier": 0.075124,
+            "ece": 0.007516,
+            "nll": 0.609045
+          },
+          "raw_q05_q95": [
+            0.271854,
+            0.329995
+          ],
+          "routed_after": {
+            "brier": 0.076614,
+            "ece": 0.026849,
+            "nll": 0.613041
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.219649,
+            0.358926
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 0.613859,
+          "sharpen_enabled": true,
+          "slope": 0.99295,
+          "theoretical_routed_bounds": [
+            0.005088,
+            0.976436
+          ]
+        },
+        "aux_token": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "peer": {
+          "active": true,
+          "after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.119654,
+            "ece": 0.098076,
+            "nll": 0.354727
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.88,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 2,
+          "intercept": 0.01661,
+          "n_calib_points": 640,
+          "platt_after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "platt_q05_q95": [
+            0.004991,
+            0.382435
+          ],
+          "raw_before": {
+            "brier": 0.119654,
+            "ece": 0.098076,
+            "nll": 0.354727
+          },
+          "raw_q05_q95": [
+            0.014981,
+            0.403537
+          ],
+          "routed_after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.004991,
+            0.382435
+          ],
+          "score_semantics": "peer_agreement_score",
+          "sdpa_log_bias_q05_q95_span_nats": 5.423573,
+          "sharpen_enabled": false,
+          "slope": 1.268945,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "rgb": {
+          "active": true,
+          "after": {
+            "brier": 0.082884,
+            "ece": 0.036755,
+            "nll": 0.528325
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.083622,
+            "ece": 0.050357,
+            "nll": 0.529831
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.857007,
+          "effective_clean_anchor": 0.857007,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": 0.059703,
+          "n_calib_points": 256,
+          "platt_after": {
+            "brier": 0.082884,
+            "ece": 0.036755,
+            "nll": 0.528325
+          },
+          "platt_q05_q95": [
+            0.230617,
+            0.917331
+          ],
+          "raw_before": {
+            "brier": 0.083622,
+            "ece": 0.050357,
+            "nll": 0.529831
+          },
+          "raw_q05_q95": [
+            0.233595,
+            0.900707
+          ],
+          "routed_after": {
+            "brier": 0.13934,
+            "ece": 0.206197,
+            "nll": 0.730498
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.062424,
+            0.965455
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 3.423313,
+          "sharpen_enabled": true,
+          "slope": 1.064312,
+          "theoretical_routed_bounds": [
+            0.062424,
+            0.99815
+          ]
+        },
+        "rgb_token": {
+          "active": false,
+          "sharpen_enabled": false
+        }
+      },
+      "heldout_calib_eval": {
+        "aux": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 192,
+          "platt_after": {
+            "brier": 0.075462,
+            "ece": 0.021371,
+            "nll": 0.591441
+          },
+          "raw_before": {
+            "brier": 0.075364,
+            "ece": 0.018909,
+            "nll": 0.591216
+          },
+          "routed_after": {
+            "brier": 0.07682,
+            "ece": 0.034866,
+            "nll": 0.594979
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 0.596948
+        },
+        "peer": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 640,
+          "platt_after": {
+            "brier": 0.118779,
+            "ece": 0.025387,
+            "nll": 0.343862
+          },
+          "raw_before": {
+            "brier": 0.119839,
+            "ece": 0.084849,
+            "nll": 0.355443
+          },
+          "routed_after": {
+            "brier": 0.118779,
+            "ece": 0.025387,
+            "nll": 0.343862
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 5.393889
+        },
+        "rgb": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 256,
+          "platt_after": {
+            "brier": 0.073811,
+            "ece": 0.059513,
+            "nll": 0.498022
+          },
+          "raw_before": {
+            "brier": 0.075419,
+            "ece": 0.069191,
+            "nll": 0.503845
+          },
+          "routed_after": {
+            "brier": 0.140443,
+            "ece": 0.236324,
+            "nll": 0.738321
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 3.422129
+        }
+      },
+      "n_adapt": 240,
+      "n_calib": 64,
+      "n_calib_eval": 64,
+      "native_rgb_rms": 0.370432,
+      "scene_group_disjoint": true,
+      "split_granularity": "external_scene_group_disjoint",
+      "tau_utility": 0.20226699113845825,
+      "tau_wake": 0.6012477278709412,
+      "three_way_group_disjoint": true,
+      "threshold_fit_scope": "external_calib_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    },
+    "2": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 354,
+        "active_regime_histogram": {
+          "aux_sensor_fault_shuffle": 41,
+          "clean_concordant": 114,
+          "cross_modal_conflict": 45,
+          "dark_low_light_rgb": 78,
+          "local_glare_rgb": 96,
+          "raw_sensor_fault_aux": 40,
+          "whiteout_glare_fog_rgb": 66
+        },
+        "adapter_training_mode": "legacy_mixed_dream",
+        "detached_shell_epochs": 0,
+        "detached_shell_micro_steps": 0,
+        "fault_or_conflict_adapter_micro_steps": 126,
+        "mixed_dream_micro_steps": 480,
+        "reliability_head_total_params": 387,
+        "shell_regime_histogram": {},
+        "shell_stop_grad_verified": false,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "legacy_mixed_dream",
+      "applied": true,
+      "aux_safety_floor_mode": "none",
+      "aux_safety_floor_ratio": null,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 145,
+        "aux_token_head": 0,
+        "ortho_slot": 0,
+        "peer_head": 97,
+        "rgb_head": 145,
+        "rgb_token_head": 0
+      },
+      "calibration_anchor_mode": "self_clean_ref",
+      "calibration_pool_mode": "external_disjoint_train_bags",
+      "descriptor_schema": {
+        "aux_token_dim": 0,
+        "peer_agreement_dim": 2,
+        "rgb_token_dim": 0,
+        "stream_intrinsic_dim": 4,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": false
+      },
+      "disjoint_split": true,
+      "effective_aux_safety_floor": 0.35,
+      "effective_clean_anchor_for_floor": null,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "none",
+      "heads": {
+        "aux": {
+          "active": true,
+          "after": {
+            "brier": 0.117533,
+            "ece": 0.040406,
+            "nll": 0.583994
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.123714,
+            "ece": 0.089592,
+            "nll": 0.598996
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.756461,
+          "effective_clean_anchor": 0.756461,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": -0.243842,
+          "n_calib_points": 192,
+          "platt_after": {
+            "brier": 0.117533,
+            "ece": 0.040406,
+            "nll": 0.583994
+          },
+          "platt_q05_q95": [
+            0.232485,
+            0.858287
+          ],
+          "raw_before": {
+            "brier": 0.123714,
+            "ece": 0.089592,
+            "nll": 0.598996
+          },
+          "raw_q05_q95": [
+            0.251523,
+            0.912633
+          ],
+          "routed_after": {
+            "brier": 0.155658,
+            "ece": 0.187206,
+            "nll": 0.788065
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.033355,
+            0.942825
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 4.177095,
+          "sharpen_enabled": true,
+          "slope": 0.871608,
+          "theoretical_routed_bounds": [
+            0.033355,
+            0.996436
+          ]
+        },
+        "aux_token": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "peer": {
+          "active": true,
+          "after": {
+            "brier": 0.106562,
+            "ece": 0.093182,
+            "nll": 0.320475
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.112865,
+            "ece": 0.133348,
+            "nll": 0.341277
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.88,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 2,
+          "intercept": -0.009456,
+          "n_calib_points": 640,
+          "platt_after": {
+            "brier": 0.106562,
+            "ece": 0.093182,
+            "nll": 0.320475
+          },
+          "platt_q05_q95": [
+            0.000107,
+            0.458993
+          ],
+          "raw_before": {
+            "brier": 0.112865,
+            "ece": 0.133348,
+            "nll": 0.341277
+          },
+          "raw_q05_q95": [
+            0.001395,
+            0.472147
+          ],
+          "routed_after": {
+            "brier": 0.106562,
+            "ece": 0.093271,
+            "nll": 0.320564
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.001,
+            0.458993
+          ],
+          "score_semantics": "peer_agreement_score",
+          "sdpa_log_bias_q05_q95_span_nats": 7.661294,
+          "sharpen_enabled": false,
+          "slope": 1.389267,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "rgb": {
+          "active": true,
+          "after": {
+            "brier": 0.09691,
+            "ece": 0.054774,
+            "nll": 0.539518
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.096969,
+            "ece": 0.060393,
+            "nll": 0.539669
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.867953,
+          "effective_clean_anchor": 0.867953,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": -0.02792,
+          "n_calib_points": 256,
+          "platt_after": {
+            "brier": 0.09691,
+            "ece": 0.054774,
+            "nll": 0.539518
+          },
+          "platt_q05_q95": [
+            0.229848,
+            0.921448
+          ],
+          "raw_before": {
+            "brier": 0.096969,
+            "ece": 0.060393,
+            "nll": 0.539669
+          },
+          "raw_q05_q95": [
+            0.23395,
+            0.924171
+          ],
+          "routed_after": {
+            "brier": 0.156765,
+            "ece": 0.203432,
+            "nll": 0.751759
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.068051,
+            0.965476
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 3.315455,
+          "sharpen_enabled": true,
+          "slope": 0.995878,
+          "theoretical_routed_bounds": [
+            0.068051,
+            0.998313
+          ]
+        },
+        "rgb_token": {
+          "active": false,
+          "sharpen_enabled": false
+        }
+      },
+      "heldout_calib_eval": {
+        "aux": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 192,
+          "platt_after": {
+            "brier": 0.093986,
+            "ece": 0.07913,
+            "nll": 0.560825
+          },
+          "raw_before": {
+            "brier": 0.092761,
+            "ece": 0.080154,
+            "nll": 0.556762
+          },
+          "routed_after": {
+            "brier": 0.14692,
+            "ece": 0.233492,
+            "nll": 0.848508
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 4.216425
+        },
+        "peer": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 640,
+          "platt_after": {
+            "brier": 0.105336,
+            "ece": 0.121956,
+            "nll": 0.318368
+          },
+          "raw_before": {
+            "brier": 0.112103,
+            "ece": 0.14181,
+            "nll": 0.340031
+          },
+          "routed_after": {
+            "brier": 0.105336,
+            "ece": 0.122044,
+            "nll": 0.318457
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 7.659132
+        },
+        "rgb": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 256,
+          "platt_after": {
+            "brier": 0.096488,
+            "ece": 0.068927,
+            "nll": 0.560574
+          },
+          "raw_before": {
+            "brier": 0.097046,
+            "ece": 0.075976,
+            "nll": 0.562078
+          },
+          "routed_after": {
+            "brier": 0.122212,
+            "ece": 0.166813,
+            "nll": 0.680315
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 3.341479
+        }
+      },
+      "n_adapt": 240,
+      "n_calib": 64,
+      "n_calib_eval": 64,
+      "native_rgb_rms": 0.365747,
+      "scene_group_disjoint": true,
+      "split_granularity": "external_scene_group_disjoint",
+      "tau_utility": 0.6366070508956909,
+      "tau_wake": 0.5743218064308167,
+      "three_way_group_disjoint": true,
+      "threshold_fit_scope": "external_calib_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    }
+  },
+  "B2": {
+    "1": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 354,
+        "active_regime_histogram": {
+          "aux_sensor_fault_shuffle": 41,
+          "clean_concordant": 114,
+          "cross_modal_conflict": 45,
+          "dark_low_light_rgb": 78,
+          "local_glare_rgb": 96,
+          "raw_sensor_fault_aux": 40,
+          "whiteout_glare_fog_rgb": 66
+        },
+        "adapter_training_mode": "legacy_mixed_dream",
+        "detached_shell_epochs": 0,
+        "detached_shell_micro_steps": 0,
+        "fault_or_conflict_adapter_micro_steps": 126,
+        "mixed_dream_micro_steps": 480,
+        "reliability_head_total_params": 0,
+        "shell_regime_histogram": {},
+        "shell_stop_grad_verified": false,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "legacy_mixed_dream",
+      "applied": false,
+      "aux_safety_floor_mode": "none",
+      "aux_safety_floor_ratio": null,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 0,
+        "aux_token_head": 0,
+        "ortho_slot": 0,
+        "peer_head": 0,
+        "rgb_head": 0,
+        "rgb_token_head": 0
+      },
+      "calibration_anchor_mode": "none",
+      "calibration_pool_mode": "none",
+      "descriptor_schema": {
+        "aux_token_dim": 0,
+        "peer_agreement_dim": 0,
+        "rgb_token_dim": 0,
+        "stream_intrinsic_dim": 0,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": false
+      },
+      "disjoint_split": false,
+      "effective_aux_safety_floor": 0.35,
+      "effective_clean_anchor_for_floor": null,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "none",
+      "heads": {
+        "aux": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "aux_token": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "peer": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "rgb": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "rgb_token": {
+          "active": false,
+          "sharpen_enabled": false
+        }
+      },
+      "n_adapt": 240,
+      "n_calib": 240,
+      "native_rgb_rms": 0.370432,
+      "scene_group_disjoint": false,
+      "split_granularity": "in_sample_unsplit",
+      "tau_utility": 0.9902519583702087,
+      "tau_wake": 0.760055422782898,
+      "threshold_fit_scope": "train_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    },
+    "2": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 354,
+        "active_regime_histogram": {
+          "aux_sensor_fault_shuffle": 41,
+          "clean_concordant": 114,
+          "cross_modal_conflict": 45,
+          "dark_low_light_rgb": 78,
+          "local_glare_rgb": 96,
+          "raw_sensor_fault_aux": 40,
+          "whiteout_glare_fog_rgb": 66
+        },
+        "adapter_training_mode": "legacy_mixed_dream",
+        "detached_shell_epochs": 0,
+        "detached_shell_micro_steps": 0,
+        "fault_or_conflict_adapter_micro_steps": 126,
+        "mixed_dream_micro_steps": 480,
+        "reliability_head_total_params": 0,
+        "shell_regime_histogram": {},
+        "shell_stop_grad_verified": false,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "legacy_mixed_dream",
+      "applied": false,
+      "aux_safety_floor_mode": "none",
+      "aux_safety_floor_ratio": null,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 0,
+        "aux_token_head": 0,
+        "ortho_slot": 0,
+        "peer_head": 0,
+        "rgb_head": 0,
+        "rgb_token_head": 0
+      },
+      "calibration_anchor_mode": "none",
+      "calibration_pool_mode": "none",
+      "descriptor_schema": {
+        "aux_token_dim": 0,
+        "peer_agreement_dim": 0,
+        "rgb_token_dim": 0,
+        "stream_intrinsic_dim": 0,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": false
+      },
+      "disjoint_split": false,
+      "effective_aux_safety_floor": 0.35,
+      "effective_clean_anchor_for_floor": null,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "none",
+      "heads": {
+        "aux": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "aux_token": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "peer": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "rgb": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "rgb_token": {
+          "active": false,
+          "sharpen_enabled": false
+        }
+      },
+      "n_adapt": 240,
+      "n_calib": 240,
+      "native_rgb_rms": 0.365747,
+      "scene_group_disjoint": false,
+      "split_granularity": "in_sample_unsplit",
+      "tau_utility": 0.903644859790802,
+      "tau_wake": 0.5773376822471619,
+      "threshold_fit_scope": "train_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    }
+  },
+  "B3": {
+    "1": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 354,
+        "active_regime_histogram": {
+          "aux_sensor_fault_shuffle": 41,
+          "clean_concordant": 114,
+          "cross_modal_conflict": 45,
+          "dark_low_light_rgb": 78,
+          "local_glare_rgb": 96,
+          "raw_sensor_fault_aux": 40,
+          "whiteout_glare_fog_rgb": 66
+        },
+        "adapter_training_mode": "legacy_mixed_dream",
+        "detached_shell_epochs": 0,
+        "detached_shell_micro_steps": 0,
+        "fault_or_conflict_adapter_micro_steps": 126,
+        "mixed_dream_micro_steps": 480,
+        "reliability_head_total_params": 0,
+        "shell_regime_histogram": {},
+        "shell_stop_grad_verified": false,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "legacy_mixed_dream",
+      "applied": false,
+      "aux_safety_floor_mode": "none",
+      "aux_safety_floor_ratio": null,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 0,
+        "aux_token_head": 0,
+        "ortho_slot": 0,
+        "peer_head": 0,
+        "rgb_head": 0,
+        "rgb_token_head": 0
+      },
+      "calibration_anchor_mode": "none",
+      "calibration_pool_mode": "none",
+      "descriptor_schema": {
+        "aux_token_dim": 0,
+        "peer_agreement_dim": 0,
+        "rgb_token_dim": 0,
+        "stream_intrinsic_dim": 0,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": false
+      },
+      "disjoint_split": false,
+      "effective_aux_safety_floor": 0.35,
+      "effective_clean_anchor_for_floor": null,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "none",
+      "heads": {
+        "aux": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "aux_token": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "peer": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "rgb": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "rgb_token": {
+          "active": false,
+          "sharpen_enabled": false
+        }
+      },
+      "n_adapt": 240,
+      "n_calib": 240,
+      "native_rgb_rms": 0.370432,
+      "scene_group_disjoint": false,
+      "split_granularity": "in_sample_unsplit",
+      "tau_utility": 0.345355749130249,
+      "tau_wake": 0.690711498260498,
+      "threshold_fit_scope": "train_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    },
+    "2": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 354,
+        "active_regime_histogram": {
+          "aux_sensor_fault_shuffle": 41,
+          "clean_concordant": 114,
+          "cross_modal_conflict": 45,
+          "dark_low_light_rgb": 78,
+          "local_glare_rgb": 96,
+          "raw_sensor_fault_aux": 40,
+          "whiteout_glare_fog_rgb": 66
+        },
+        "adapter_training_mode": "legacy_mixed_dream",
+        "detached_shell_epochs": 0,
+        "detached_shell_micro_steps": 0,
+        "fault_or_conflict_adapter_micro_steps": 126,
+        "mixed_dream_micro_steps": 480,
+        "reliability_head_total_params": 0,
+        "shell_regime_histogram": {},
+        "shell_stop_grad_verified": false,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "legacy_mixed_dream",
+      "applied": false,
+      "aux_safety_floor_mode": "none",
+      "aux_safety_floor_ratio": null,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 0,
+        "aux_token_head": 0,
+        "ortho_slot": 0,
+        "peer_head": 0,
+        "rgb_head": 0,
+        "rgb_token_head": 0
+      },
+      "calibration_anchor_mode": "none",
+      "calibration_pool_mode": "none",
+      "descriptor_schema": {
+        "aux_token_dim": 0,
+        "peer_agreement_dim": 0,
+        "rgb_token_dim": 0,
+        "stream_intrinsic_dim": 0,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": false
+      },
+      "disjoint_split": false,
+      "effective_aux_safety_floor": 0.35,
+      "effective_clean_anchor_for_floor": null,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "none",
+      "heads": {
+        "aux": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "aux_token": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "peer": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "rgb": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "rgb_token": {
+          "active": false,
+          "sharpen_enabled": false
+        }
+      },
+      "n_adapt": 240,
+      "n_calib": 240,
+      "native_rgb_rms": 0.365747,
+      "scene_group_disjoint": false,
+      "split_granularity": "in_sample_unsplit",
+      "tau_utility": 0.24135944247245789,
+      "tau_wake": 0.48271888494491577,
+      "threshold_fit_scope": "train_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    }
+  },
+  "B4": {
+    "1": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 354,
+        "active_regime_histogram": {
+          "aux_sensor_fault_shuffle": 41,
+          "clean_concordant": 114,
+          "cross_modal_conflict": 45,
+          "dark_low_light_rgb": 78,
+          "local_glare_rgb": 96,
+          "raw_sensor_fault_aux": 40,
+          "whiteout_glare_fog_rgb": 66
+        },
+        "adapter_training_mode": "legacy_mixed_dream",
+        "detached_shell_epochs": 0,
+        "detached_shell_micro_steps": 0,
+        "fault_or_conflict_adapter_micro_steps": 126,
+        "mixed_dream_micro_steps": 480,
+        "reliability_head_total_params": 387,
+        "shell_regime_histogram": {},
+        "shell_stop_grad_verified": false,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "legacy_mixed_dream",
+      "applied": true,
+      "aux_safety_floor_mode": "none",
+      "aux_safety_floor_ratio": null,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 145,
+        "aux_token_head": 0,
+        "ortho_slot": 0,
+        "peer_head": 97,
+        "rgb_head": 145,
+        "rgb_token_head": 0
+      },
+      "calibration_anchor_mode": "self_clean_ref",
+      "calibration_pool_mode": "external_disjoint_train_bags",
+      "descriptor_schema": {
+        "aux_token_dim": 0,
+        "peer_agreement_dim": 2,
+        "rgb_token_dim": 0,
+        "stream_intrinsic_dim": 4,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": false
+      },
+      "disjoint_split": true,
+      "effective_aux_safety_floor": 0.35,
+      "effective_clean_anchor_for_floor": null,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "none",
+      "heads": {
+        "aux": {
+          "active": true,
+          "after": {
+            "brier": 0.067976,
+            "ece": 0.037234,
+            "nll": 0.611313
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.068057,
+            "ece": 0.02998,
+            "nll": 0.611473
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.335375,
+          "effective_clean_anchor": 0.335375,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": -0.031222,
+          "n_calib_points": 192,
+          "platt_after": {
+            "brier": 0.067976,
+            "ece": 0.037234,
+            "nll": 0.611313
+          },
+          "platt_q05_q95": [
+            0.264931,
+            0.346413
+          ],
+          "raw_before": {
+            "brier": 0.068057,
+            "ece": 0.02998,
+            "nll": 0.611473
+          },
+          "raw_q05_q95": [
+            0.268573,
+            0.35176
+          ],
+          "routed_after": {
+            "brier": 0.072995,
+            "ece": 0.060746,
+            "nll": 0.62571
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.178686,
+            0.363283
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 0.88694,
+          "sharpen_enabled": true,
+          "slope": 0.987419,
+          "theoretical_routed_bounds": [
+            0.005574,
+            0.978459
+          ]
+        },
+        "aux_token": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "peer": {
+          "active": true,
+          "after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.119654,
+            "ece": 0.098076,
+            "nll": 0.354727
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.88,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 2,
+          "intercept": 0.01661,
+          "n_calib_points": 640,
+          "platt_after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "platt_q05_q95": [
+            0.004991,
+            0.382435
+          ],
+          "raw_before": {
+            "brier": 0.119654,
+            "ece": 0.098076,
+            "nll": 0.354727
+          },
+          "raw_q05_q95": [
+            0.014981,
+            0.403537
+          ],
+          "routed_after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.004991,
+            0.382435
+          ],
+          "score_semantics": "peer_agreement_score",
+          "sdpa_log_bias_q05_q95_span_nats": 5.423573,
+          "sharpen_enabled": false,
+          "slope": 1.268945,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "rgb": {
+          "active": true,
+          "after": {
+            "brier": 0.082884,
+            "ece": 0.036755,
+            "nll": 0.528325
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.083622,
+            "ece": 0.050357,
+            "nll": 0.529831
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.857007,
+          "effective_clean_anchor": 0.857007,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": 0.059703,
+          "n_calib_points": 256,
+          "platt_after": {
+            "brier": 0.082884,
+            "ece": 0.036755,
+            "nll": 0.528325
+          },
+          "platt_q05_q95": [
+            0.230617,
+            0.917331
+          ],
+          "raw_before": {
+            "brier": 0.083622,
+            "ece": 0.050357,
+            "nll": 0.529831
+          },
+          "raw_q05_q95": [
+            0.233595,
+            0.900707
+          ],
+          "routed_after": {
+            "brier": 0.13934,
+            "ece": 0.206197,
+            "nll": 0.730498
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.062424,
+            0.965455
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 3.423313,
+          "sharpen_enabled": true,
+          "slope": 1.064312,
+          "theoretical_routed_bounds": [
+            0.062424,
+            0.99815
+          ]
+        },
+        "rgb_token": {
+          "active": false,
+          "sharpen_enabled": false
+        }
+      },
+      "heldout_calib_eval": {
+        "aux": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 192,
+          "platt_after": {
+            "brier": 0.070669,
+            "ece": 0.032579,
+            "nll": 0.596686
+          },
+          "raw_before": {
+            "brier": 0.070888,
+            "ece": 0.031446,
+            "nll": 0.597179
+          },
+          "routed_after": {
+            "brier": 0.07348,
+            "ece": 0.044901,
+            "nll": 0.605285
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 0.864655
+        },
+        "peer": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 640,
+          "platt_after": {
+            "brier": 0.118779,
+            "ece": 0.025387,
+            "nll": 0.343862
+          },
+          "raw_before": {
+            "brier": 0.119839,
+            "ece": 0.084849,
+            "nll": 0.355443
+          },
+          "routed_after": {
+            "brier": 0.118779,
+            "ece": 0.025387,
+            "nll": 0.343862
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 5.393889
+        },
+        "rgb": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 256,
+          "platt_after": {
+            "brier": 0.073811,
+            "ece": 0.059513,
+            "nll": 0.498022
+          },
+          "raw_before": {
+            "brier": 0.075419,
+            "ece": 0.069191,
+            "nll": 0.503845
+          },
+          "routed_after": {
+            "brier": 0.140443,
+            "ece": 0.236324,
+            "nll": 0.738321
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 3.422129
+        }
+      },
+      "n_adapt": 240,
+      "n_calib": 64,
+      "n_calib_eval": 64,
+      "native_rgb_rms": 0.370432,
+      "scene_group_disjoint": true,
+      "split_granularity": "external_scene_group_disjoint",
+      "tau_utility": 0.26344984769821167,
+      "tau_wake": 0.8375875949859619,
+      "three_way_group_disjoint": true,
+      "threshold_fit_scope": "external_calib_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    },
+    "2": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 354,
+        "active_regime_histogram": {
+          "aux_sensor_fault_shuffle": 41,
+          "clean_concordant": 114,
+          "cross_modal_conflict": 45,
+          "dark_low_light_rgb": 78,
+          "local_glare_rgb": 96,
+          "raw_sensor_fault_aux": 40,
+          "whiteout_glare_fog_rgb": 66
+        },
+        "adapter_training_mode": "legacy_mixed_dream",
+        "detached_shell_epochs": 0,
+        "detached_shell_micro_steps": 0,
+        "fault_or_conflict_adapter_micro_steps": 126,
+        "mixed_dream_micro_steps": 480,
+        "reliability_head_total_params": 387,
+        "shell_regime_histogram": {},
+        "shell_stop_grad_verified": false,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "legacy_mixed_dream",
+      "applied": true,
+      "aux_safety_floor_mode": "none",
+      "aux_safety_floor_ratio": null,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 145,
+        "aux_token_head": 0,
+        "ortho_slot": 0,
+        "peer_head": 97,
+        "rgb_head": 145,
+        "rgb_token_head": 0
+      },
+      "calibration_anchor_mode": "self_clean_ref",
+      "calibration_pool_mode": "external_disjoint_train_bags",
+      "descriptor_schema": {
+        "aux_token_dim": 0,
+        "peer_agreement_dim": 2,
+        "rgb_token_dim": 0,
+        "stream_intrinsic_dim": 4,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": false
+      },
+      "disjoint_split": true,
+      "effective_aux_safety_floor": 0.35,
+      "effective_clean_anchor_for_floor": null,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "none",
+      "heads": {
+        "aux": {
+          "active": true,
+          "after": {
+            "brier": 0.106467,
+            "ece": 0.033204,
+            "nll": 0.568812
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.108954,
+            "ece": 0.04621,
+            "nll": 0.574038
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.788731,
+          "effective_clean_anchor": 0.788731,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": -0.15875,
+          "n_calib_points": 192,
+          "platt_after": {
+            "brier": 0.106467,
+            "ece": 0.033204,
+            "nll": 0.568812
+          },
+          "platt_q05_q95": [
+            0.232352,
+            0.891182
+          ],
+          "raw_before": {
+            "brier": 0.108954,
+            "ece": 0.04621,
+            "nll": 0.574038
+          },
+          "raw_q05_q95": [
+            0.254092,
+            0.912947
+          ],
+          "routed_after": {
+            "brier": 0.149721,
+            "ece": 0.206378,
+            "nll": 0.769309
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.039822,
+            0.963753
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 3.983026,
+          "sharpen_enabled": true,
+          "slope": 0.962318,
+          "theoretical_routed_bounds": [
+            0.039822,
+            0.997033
+          ]
+        },
+        "aux_token": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "peer": {
+          "active": true,
+          "after": {
+            "brier": 0.100756,
+            "ece": 0.087334,
+            "nll": 0.306579
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.10792,
+            "ece": 0.114879,
+            "nll": 0.32899
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.88,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 2,
+          "intercept": 0.001386,
+          "n_calib_points": 640,
+          "platt_after": {
+            "brier": 0.100756,
+            "ece": 0.087334,
+            "nll": 0.306579
+          },
+          "platt_q05_q95": [
+            9.5e-05,
+            0.512512
+          ],
+          "raw_before": {
+            "brier": 0.10792,
+            "ece": 0.114879,
+            "nll": 0.32899
+          },
+          "raw_q05_q95": [
+            0.001391,
+            0.508638
+          ],
+          "routed_after": {
+            "brier": 0.100756,
+            "ece": 0.087425,
+            "nll": 0.306669
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.001,
+            0.512512
+          ],
+          "score_semantics": "peer_agreement_score",
+          "sdpa_log_bias_q05_q95_span_nats": 7.799155,
+          "sharpen_enabled": false,
+          "slope": 1.408497,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "rgb": {
+          "active": true,
+          "after": {
+            "brier": 0.096623,
+            "ece": 0.04587,
+            "nll": 0.538979
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.096688,
+            "ece": 0.047748,
+            "nll": 0.539098
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.865328,
+          "effective_clean_anchor": 0.865328,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": -0.024415,
+          "n_calib_points": 256,
+          "platt_after": {
+            "brier": 0.096623,
+            "ece": 0.04587,
+            "nll": 0.538979
+          },
+          "platt_q05_q95": [
+            0.223522,
+            0.914248
+          ],
+          "raw_before": {
+            "brier": 0.096688,
+            "ece": 0.047748,
+            "nll": 0.539098
+          },
+          "raw_q05_q95": [
+            0.228952,
+            0.915144
+          ],
+          "routed_after": {
+            "brier": 0.154093,
+            "ece": 0.199641,
+            "nll": 0.744729
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.066625,
+            0.957947
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 3.332144,
+          "sharpen_enabled": true,
+          "slope": 1.005437,
+          "theoretical_routed_bounds": [
+            0.066625,
+            0.998274
+          ]
+        },
+        "rgb_token": {
+          "active": false,
+          "sharpen_enabled": false
+        }
+      },
+      "heldout_calib_eval": {
+        "aux": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 192,
+          "platt_after": {
+            "brier": 0.106619,
+            "ece": 0.102249,
+            "nll": 0.58435
+          },
+          "raw_before": {
+            "brier": 0.106405,
+            "ece": 0.091172,
+            "nll": 0.58275
+          },
+          "routed_after": {
+            "brier": 0.1634,
+            "ece": 0.236473,
+            "nll": 0.883361
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 4.017301
+        },
+        "peer": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 640,
+          "platt_after": {
+            "brier": 0.098364,
+            "ece": 0.101411,
+            "nll": 0.302282
+          },
+          "raw_before": {
+            "brier": 0.106357,
+            "ece": 0.12917,
+            "nll": 0.326245
+          },
+          "routed_after": {
+            "brier": 0.098364,
+            "ece": 0.101502,
+            "nll": 0.302372
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 7.791955
+        },
+        "rgb": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 256,
+          "platt_after": {
+            "brier": 0.09695,
+            "ece": 0.073357,
+            "nll": 0.560711
+          },
+          "raw_before": {
+            "brier": 0.097327,
+            "ece": 0.082258,
+            "nll": 0.561534
+          },
+          "routed_after": {
+            "brier": 0.121239,
+            "ece": 0.162264,
+            "nll": 0.676559
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 3.363524
+        }
+      },
+      "n_adapt": 240,
+      "n_calib": 64,
+      "n_calib_eval": 64,
+      "native_rgb_rms": 0.365747,
+      "scene_group_disjoint": true,
+      "split_granularity": "external_scene_group_disjoint",
+      "tau_utility": 0.6941675543785095,
+      "tau_wake": 0.7056845426559448,
+      "three_way_group_disjoint": true,
+      "threshold_fit_scope": "external_calib_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    }
+  },
+  "B5_P2F": {
+    "1": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 354,
+        "active_regime_histogram": {
+          "aux_sensor_fault_shuffle": 41,
+          "clean_concordant": 114,
+          "cross_modal_conflict": 45,
+          "dark_low_light_rgb": 78,
+          "local_glare_rgb": 96,
+          "raw_sensor_fault_aux": 40,
+          "whiteout_glare_fog_rgb": 66
+        },
+        "adapter_training_mode": "legacy_mixed_dream",
+        "detached_shell_epochs": 0,
+        "detached_shell_micro_steps": 0,
+        "fault_or_conflict_adapter_micro_steps": 126,
+        "mixed_dream_micro_steps": 480,
+        "reliability_head_total_params": 532,
+        "shell_regime_histogram": {},
+        "shell_stop_grad_verified": false,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "legacy_mixed_dream",
+      "applied": true,
+      "aux_safety_floor_mode": "none",
+      "aux_safety_floor_ratio": null,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 145,
+        "aux_token_head": 145,
+        "ortho_slot": 0,
+        "peer_head": 97,
+        "rgb_head": 145,
+        "rgb_token_head": 0
+      },
+      "calibration_anchor_mode": "none",
+      "calibration_pool_mode": "external_disjoint_train_bags",
+      "descriptor_schema": {
+        "aux_token_dim": 4,
+        "peer_agreement_dim": 2,
+        "rgb_token_dim": 0,
+        "stream_intrinsic_dim": 4,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": false
+      },
+      "disjoint_split": true,
+      "effective_aux_safety_floor": 0.35,
+      "effective_clean_anchor_for_floor": null,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "none",
+      "heads": {
+        "aux": {
+          "active": true,
+          "after": {
+            "brier": 0.067654,
+            "ece": 0.020647,
+            "nll": 0.600247
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.067897,
+            "ece": 0.015748,
+            "nll": 0.600878
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.294556,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": 0.028428,
+          "n_calib_points": 192,
+          "platt_after": {
+            "brier": 0.067654,
+            "ece": 0.020647,
+            "nll": 0.600247
+          },
+          "platt_q05_q95": [
+            0.26552,
+            0.304395
+          ],
+          "raw_before": {
+            "brier": 0.067897,
+            "ece": 0.015748,
+            "nll": 0.600878
+          },
+          "raw_q05_q95": [
+            0.252476,
+            0.291686
+          ],
+          "routed_after": {
+            "brier": 0.067654,
+            "ece": 0.020647,
+            "nll": 0.600247
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.26552,
+            0.304395
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 0.170794,
+          "sharpen_enabled": false,
+          "slope": 0.963565,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "aux_token": {
+          "active": true,
+          "after": {
+            "brier": 0.06781,
+            "ece": 0.003066,
+            "nll": 0.600672
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.068083,
+            "ece": 0.016779,
+            "nll": 0.601396
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.272994,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "token_via_bag_mean_bce",
+          "input_descriptor_dim": 4,
+          "intercept": 0.029545,
+          "n_calib_bags": 192,
+          "n_eval_tokens": 12288,
+          "platt_after": {
+            "brier": 0.06781,
+            "ece": 0.003066,
+            "nll": 0.600672
+          },
+          "platt_q05_q95": [
+            0.201636,
+            0.373829
+          ],
+          "raw_before": {
+            "brier": 0.068083,
+            "ece": 0.016779,
+            "nll": 0.601396
+          },
+          "raw_q05_q95": [
+            0.187655,
+            0.361578
+          ],
+          "routed_after": {
+            "brier": 0.06781,
+            "ece": 0.003066,
+            "nll": 0.600672
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.201636,
+            0.373829
+          ],
+          "score_semantics": "bag_calibrated_token_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 0.77167,
+          "sharpen_enabled": false,
+          "slope": 0.959279,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "peer": {
+          "active": true,
+          "after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.119654,
+            "ece": 0.098076,
+            "nll": 0.354727
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.88,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 2,
+          "intercept": 0.01661,
+          "n_calib_points": 640,
+          "platt_after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "platt_q05_q95": [
+            0.004991,
+            0.382435
+          ],
+          "raw_before": {
+            "brier": 0.119654,
+            "ece": 0.098076,
+            "nll": 0.354727
+          },
+          "raw_q05_q95": [
+            0.014981,
+            0.403537
+          ],
+          "routed_after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.004991,
+            0.382435
+          ],
+          "score_semantics": "peer_agreement_score",
+          "sdpa_log_bias_q05_q95_span_nats": 5.423573,
+          "sharpen_enabled": false,
+          "slope": 1.268945,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "rgb": {
+          "active": true,
+          "after": {
+            "brier": 0.082884,
+            "ece": 0.036755,
+            "nll": 0.528325
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.083622,
+            "ece": 0.050357,
+            "nll": 0.529831
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.857007,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": 0.059703,
+          "n_calib_points": 256,
+          "platt_after": {
+            "brier": 0.082884,
+            "ece": 0.036755,
+            "nll": 0.528325
+          },
+          "platt_q05_q95": [
+            0.230617,
+            0.917331
+          ],
+          "raw_before": {
+            "brier": 0.083622,
+            "ece": 0.050357,
+            "nll": 0.529831
+          },
+          "raw_q05_q95": [
+            0.233595,
+            0.900707
+          ],
+          "routed_after": {
+            "brier": 0.082884,
+            "ece": 0.036755,
+            "nll": 0.528325
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.230617,
+            0.917331
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 1.725888,
+          "sharpen_enabled": false,
+          "slope": 1.064312,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "rgb_token": {
+          "active": false,
+          "sharpen_enabled": false
+        }
+      },
+      "heldout_calib_eval": {
+        "aux": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 192,
+          "platt_after": {
+            "brier": 0.061559,
+            "ece": 0.029254,
+            "nll": 0.569933
+          },
+          "raw_before": {
+            "brier": 0.060972,
+            "ece": 0.01634,
+            "nll": 0.568489
+          },
+          "routed_after": {
+            "brier": 0.061559,
+            "ece": 0.029254,
+            "nll": 0.569933
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 0.156129
+        },
+        "aux_token": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_bags": 192,
+          "platt_after": {
+            "brier": 0.061717,
+            "ece": 0.028063,
+            "nll": 0.570303
+          },
+          "raw_before": {
+            "brier": 0.061137,
+            "ece": 0.015201,
+            "nll": 0.568891
+          },
+          "routed_after": {
+            "brier": 0.061717,
+            "ece": 0.028063,
+            "nll": 0.570303
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated"
+        },
+        "peer": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 640,
+          "platt_after": {
+            "brier": 0.118779,
+            "ece": 0.025387,
+            "nll": 0.343862
+          },
+          "raw_before": {
+            "brier": 0.119839,
+            "ece": 0.084849,
+            "nll": 0.355443
+          },
+          "routed_after": {
+            "brier": 0.118779,
+            "ece": 0.025387,
+            "nll": 0.343862
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 5.393889
+        },
+        "rgb": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 256,
+          "platt_after": {
+            "brier": 0.073811,
+            "ece": 0.059513,
+            "nll": 0.498022
+          },
+          "raw_before": {
+            "brier": 0.075419,
+            "ece": 0.069191,
+            "nll": 0.503845
+          },
+          "routed_after": {
+            "brier": 0.073811,
+            "ece": 0.059513,
+            "nll": 0.498022
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 1.729272
+        }
+      },
+      "n_adapt": 240,
+      "n_calib": 64,
+      "n_calib_eval": 64,
+      "native_rgb_rms": 0.370432,
+      "scene_group_disjoint": true,
+      "split_granularity": "external_scene_group_disjoint",
+      "tau_utility": 0.15996485948562622,
+      "tau_wake": 0.676016628742218,
+      "three_way_group_disjoint": true,
+      "threshold_fit_scope": "external_calib_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    },
+    "2": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 354,
+        "active_regime_histogram": {
+          "aux_sensor_fault_shuffle": 41,
+          "clean_concordant": 114,
+          "cross_modal_conflict": 45,
+          "dark_low_light_rgb": 78,
+          "local_glare_rgb": 96,
+          "raw_sensor_fault_aux": 40,
+          "whiteout_glare_fog_rgb": 66
+        },
+        "adapter_training_mode": "legacy_mixed_dream",
+        "detached_shell_epochs": 0,
+        "detached_shell_micro_steps": 0,
+        "fault_or_conflict_adapter_micro_steps": 126,
+        "mixed_dream_micro_steps": 480,
+        "reliability_head_total_params": 532,
+        "shell_regime_histogram": {},
+        "shell_stop_grad_verified": false,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "legacy_mixed_dream",
+      "applied": true,
+      "aux_safety_floor_mode": "none",
+      "aux_safety_floor_ratio": null,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 145,
+        "aux_token_head": 145,
+        "ortho_slot": 0,
+        "peer_head": 97,
+        "rgb_head": 145,
+        "rgb_token_head": 0
+      },
+      "calibration_anchor_mode": "none",
+      "calibration_pool_mode": "external_disjoint_train_bags",
+      "descriptor_schema": {
+        "aux_token_dim": 4,
+        "peer_agreement_dim": 2,
+        "rgb_token_dim": 0,
+        "stream_intrinsic_dim": 4,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": false
+      },
+      "disjoint_split": true,
+      "effective_aux_safety_floor": 0.35,
+      "effective_clean_anchor_for_floor": null,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "none",
+      "heads": {
+        "aux": {
+          "active": true,
+          "after": {
+            "brier": 0.106757,
+            "ece": 0.050604,
+            "nll": 0.573872
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.110235,
+            "ece": 0.069162,
+            "nll": 0.583528
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.79932,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": -0.184829,
+          "n_calib_points": 192,
+          "platt_after": {
+            "brier": 0.106757,
+            "ece": 0.050604,
+            "nll": 0.573872
+          },
+          "platt_q05_q95": [
+            0.238892,
+            0.885711
+          ],
+          "raw_before": {
+            "brier": 0.110235,
+            "ece": 0.069162,
+            "nll": 0.583528
+          },
+          "raw_q05_q95": [
+            0.247759,
+            0.927287
+          ],
+          "routed_after": {
+            "brier": 0.106757,
+            "ece": 0.050604,
+            "nll": 0.573872
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.238892,
+            0.885711
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 1.637973,
+          "sharpen_enabled": false,
+          "slope": 0.876945,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "aux_token": {
+          "active": true,
+          "after": {
+            "brier": 0.139011,
+            "ece": 0.059898,
+            "nll": 0.643759
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.14453,
+            "ece": 0.07223,
+            "nll": 0.655425
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.59354,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "token_via_bag_mean_bce",
+          "input_descriptor_dim": 4,
+          "intercept": -0.217959,
+          "n_calib_bags": 192,
+          "n_eval_tokens": 12288,
+          "platt_after": {
+            "brier": 0.139011,
+            "ece": 0.059898,
+            "nll": 0.643759
+          },
+          "platt_q05_q95": [
+            0.228081,
+            0.722777
+          ],
+          "raw_before": {
+            "brier": 0.14453,
+            "ece": 0.07223,
+            "nll": 0.655425
+          },
+          "raw_q05_q95": [
+            0.249387,
+            0.784907
+          ],
+          "routed_after": {
+            "brier": 0.139011,
+            "ece": 0.059898,
+            "nll": 0.643759
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.228081,
+            0.722777
+          ],
+          "score_semantics": "bag_calibrated_token_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 1.441752,
+          "sharpen_enabled": false,
+          "slope": 0.908647,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "peer": {
+          "active": true,
+          "after": {
+            "brier": 0.106562,
+            "ece": 0.093182,
+            "nll": 0.320475
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.112865,
+            "ece": 0.133348,
+            "nll": 0.341277
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.88,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 2,
+          "intercept": -0.009456,
+          "n_calib_points": 640,
+          "platt_after": {
+            "brier": 0.106562,
+            "ece": 0.093182,
+            "nll": 0.320475
+          },
+          "platt_q05_q95": [
+            0.000107,
+            0.458993
+          ],
+          "raw_before": {
+            "brier": 0.112865,
+            "ece": 0.133348,
+            "nll": 0.341277
+          },
+          "raw_q05_q95": [
+            0.001395,
+            0.472147
+          ],
+          "routed_after": {
+            "brier": 0.106562,
+            "ece": 0.093271,
+            "nll": 0.320564
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.001,
+            0.458993
+          ],
+          "score_semantics": "peer_agreement_score",
+          "sdpa_log_bias_q05_q95_span_nats": 7.661294,
+          "sharpen_enabled": false,
+          "slope": 1.389267,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "rgb": {
+          "active": true,
+          "after": {
+            "brier": 0.09691,
+            "ece": 0.054774,
+            "nll": 0.539518
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.096969,
+            "ece": 0.060393,
+            "nll": 0.539669
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.867953,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": -0.02792,
+          "n_calib_points": 256,
+          "platt_after": {
+            "brier": 0.09691,
+            "ece": 0.054774,
+            "nll": 0.539518
+          },
+          "platt_q05_q95": [
+            0.229848,
+            0.921448
+          ],
+          "raw_before": {
+            "brier": 0.096969,
+            "ece": 0.060393,
+            "nll": 0.539669
+          },
+          "raw_q05_q95": [
+            0.23395,
+            0.924171
+          ],
+          "routed_after": {
+            "brier": 0.09691,
+            "ece": 0.054774,
+            "nll": 0.539518
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.229848,
+            0.921448
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 1.735662,
+          "sharpen_enabled": false,
+          "slope": 0.995878,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "rgb_token": {
+          "active": false,
+          "sharpen_enabled": false
+        }
+      },
+      "heldout_calib_eval": {
+        "aux": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 192,
+          "platt_after": {
+            "brier": 0.087166,
+            "ece": 0.091826,
+            "nll": 0.561382
+          },
+          "raw_before": {
+            "brier": 0.088961,
+            "ece": 0.094668,
+            "nll": 0.565687
+          },
+          "routed_after": {
+            "brier": 0.087166,
+            "ece": 0.091826,
+            "nll": 0.561382
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 1.695014
+        },
+        "aux_token": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_bags": 192,
+          "platt_after": {
+            "brier": 0.137625,
+            "ece": 0.065078,
+            "nll": 0.672556
+          },
+          "raw_before": {
+            "brier": 0.13884,
+            "ece": 0.066992,
+            "nll": 0.674286
+          },
+          "routed_after": {
+            "brier": 0.137625,
+            "ece": 0.065078,
+            "nll": 0.672556
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated"
+        },
+        "peer": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 640,
+          "platt_after": {
+            "brier": 0.105336,
+            "ece": 0.121956,
+            "nll": 0.318368
+          },
+          "raw_before": {
+            "brier": 0.112103,
+            "ece": 0.14181,
+            "nll": 0.340031
+          },
+          "routed_after": {
+            "brier": 0.105336,
+            "ece": 0.122044,
+            "nll": 0.318457
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 7.659132
+        },
+        "rgb": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 256,
+          "platt_after": {
+            "brier": 0.096488,
+            "ece": 0.068927,
+            "nll": 0.560574
+          },
+          "raw_before": {
+            "brier": 0.097046,
+            "ece": 0.075976,
+            "nll": 0.562078
+          },
+          "routed_after": {
+            "brier": 0.096488,
+            "ece": 0.068927,
+            "nll": 0.560574
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 1.761257
+        }
+      },
+      "n_adapt": 240,
+      "n_calib": 64,
+      "n_calib_eval": 64,
+      "native_rgb_rms": 0.365747,
+      "scene_group_disjoint": true,
+      "split_granularity": "external_scene_group_disjoint",
+      "tau_utility": 0.39028212428092957,
+      "tau_wake": 0.5966328978538513,
+      "three_way_group_disjoint": true,
+      "threshold_fit_scope": "external_calib_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    }
+  },
+  "M1": {
+    "1": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 480,
+        "active_regime_histogram": {
+          "clean_concordant": 159,
+          "dark_low_light_rgb": 99,
+          "local_glare_rgb": 122,
+          "whiteout_glare_fog_rgb": 100
+        },
+        "adapter_training_mode": "concordant_detached_shell",
+        "detached_shell_epochs": 1,
+        "detached_shell_micro_steps": 240,
+        "fault_or_conflict_adapter_micro_steps": 0,
+        "mixed_dream_micro_steps": 0,
+        "reliability_head_total_params": 749,
+        "shell_regime_histogram": {
+          "clean_concordant": 65,
+          "dark_low_light_rgb": 54,
+          "local_glare_rgb": 74,
+          "whiteout_glare_fog_rgb": 47
+        },
+        "shell_stop_grad_verified": true,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "concordant_detached_shell",
+      "applied": true,
+      "aux_safety_floor_mode": "anchor_relative",
+      "aux_safety_floor_ratio": 0.39772727,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 145,
+        "aux_token_head": 145,
+        "ortho_slot": 262144,
+        "peer_head": 97,
+        "rgb_head": 145,
+        "rgb_token_head": 217
+      },
+      "calibration_anchor_mode": "self_clean_ref",
+      "calibration_pool_mode": "external_disjoint_train_bags",
+      "descriptor_schema": {
+        "aux_token_dim": 4,
+        "peer_agreement_dim": 2,
+        "rgb_token_dim": 7,
+        "stream_intrinsic_dim": 4,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": true
+      },
+      "disjoint_split": true,
+      "effective_aux_safety_floor": 0.14520158,
+      "effective_clean_anchor_for_floor": 0.365078,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "aux_scalar",
+      "heads": {
+        "aux": {
+          "active": true,
+          "after": {
+            "brier": 0.064122,
+            "ece": 0.045373,
+            "nll": 0.603664
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.067559,
+            "ece": 0.05794,
+            "nll": 0.610724
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.365078,
+          "effective_clean_anchor": 0.365078,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": -0.187702,
+          "n_calib_points": 192,
+          "platt_after": {
+            "brier": 0.064122,
+            "ece": 0.045373,
+            "nll": 0.603664
+          },
+          "platt_q05_q95": [
+            0.240222,
+            0.37388
+          ],
+          "raw_before": {
+            "brier": 0.067559,
+            "ece": 0.05794,
+            "nll": 0.610724
+          },
+          "raw_q05_q95": [
+            0.274435,
+            0.418049
+          ],
+          "routed_after": {
+            "brier": 0.075003,
+            "ece": 0.114539,
+            "nll": 0.642203
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.114196,
+            0.38724
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 1.526404,
+          "sharpen_enabled": true,
+          "slope": 0.991285,
+          "theoretical_routed_bounds": [
+            0.006347,
+            0.981046
+          ]
+        },
+        "aux_token": {
+          "active": true,
+          "after": {
+            "brier": 0.06243,
+            "ece": 0.039336,
+            "nll": 0.599874
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.065533,
+            "ece": 0.057508,
+            "nll": 0.606511
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.325651,
+          "effective_clean_anchor": 0.325651,
+          "fit_platt": true,
+          "granularity": "token_via_bag_mean_bce",
+          "input_descriptor_dim": 4,
+          "intercept": -0.166611,
+          "n_calib_bags": 192,
+          "n_eval_tokens": 12288,
+          "platt_after": {
+            "brier": 0.06243,
+            "ece": 0.039336,
+            "nll": 0.599874
+          },
+          "platt_q05_q95": [
+            0.214611,
+            0.427574
+          ],
+          "raw_before": {
+            "brier": 0.065533,
+            "ece": 0.057508,
+            "nll": 0.606511
+          },
+          "raw_q05_q95": [
+            0.251315,
+            0.469833
+          ],
+          "routed_after": {
+            "brier": 0.068457,
+            "ece": 0.077626,
+            "nll": 0.617751
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.104192,
+            0.589643
+          ],
+          "score_semantics": "bag_calibrated_token_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 2.166603,
+          "sharpen_enabled": true,
+          "slope": 1.035844,
+          "theoretical_routed_bounds": [
+            0.005336,
+            0.977513
+          ]
+        },
+        "peer": {
+          "active": true,
+          "after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.119654,
+            "ece": 0.098076,
+            "nll": 0.354727
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.88,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 2,
+          "intercept": 0.01661,
+          "n_calib_points": 640,
+          "platt_after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "platt_q05_q95": [
+            0.004991,
+            0.382435
+          ],
+          "raw_before": {
+            "brier": 0.119654,
+            "ece": 0.098076,
+            "nll": 0.354727
+          },
+          "raw_q05_q95": [
+            0.014981,
+            0.403537
+          ],
+          "routed_after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.004991,
+            0.382435
+          ],
+          "score_semantics": "peer_agreement_score",
+          "sdpa_log_bias_q05_q95_span_nats": 5.423573,
+          "sharpen_enabled": false,
+          "slope": 1.268945,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "rgb": {
+          "active": true,
+          "after": {
+            "brier": 0.082884,
+            "ece": 0.036755,
+            "nll": 0.528325
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.083622,
+            "ece": 0.050357,
+            "nll": 0.529831
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.857007,
+          "effective_clean_anchor": 0.857007,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": 0.059703,
+          "n_calib_points": 256,
+          "platt_after": {
+            "brier": 0.082884,
+            "ece": 0.036755,
+            "nll": 0.528325
+          },
+          "platt_q05_q95": [
+            0.230617,
+            0.917331
+          ],
+          "raw_before": {
+            "brier": 0.083622,
+            "ece": 0.050357,
+            "nll": 0.529831
+          },
+          "raw_q05_q95": [
+            0.233595,
+            0.900707
+          ],
+          "routed_after": {
+            "brier": 0.13934,
+            "ece": 0.206197,
+            "nll": 0.730498
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.062424,
+            0.965455
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 3.423313,
+          "sharpen_enabled": true,
+          "slope": 1.064312,
+          "theoretical_routed_bounds": [
+            0.062424,
+            0.99815
+          ]
+        },
+        "rgb_token": {
+          "active": true,
+          "after": {
+            "brier": 0.084209,
+            "ece": 0.078679,
+            "nll": 0.525191
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.085586,
+            "ece": 0.081596,
+            "nll": 0.52824
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.954509,
+          "effective_clean_anchor": 0.954509,
+          "fit_platt": true,
+          "granularity": "token_via_bag_mean_bce",
+          "input_descriptor_dim": 7,
+          "intercept": -0.058143,
+          "n_calib_bags": 256,
+          "n_eval_tokens": 16384,
+          "platt_after": {
+            "brier": 0.084209,
+            "ece": 0.078679,
+            "nll": 0.525191
+          },
+          "platt_q05_q95": [
+            0.087723,
+            0.999137
+          ],
+          "raw_before": {
+            "brier": 0.085586,
+            "ece": 0.081596,
+            "nll": 0.52824
+          },
+          "raw_q05_q95": [
+            0.117912,
+            0.998106
+          ],
+          "routed_after": {
+            "brier": 0.111503,
+            "ece": 0.158054,
+            "nll": 0.591227
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.189031,
+            0.999471
+          ],
+          "score_semantics": "bag_calibrated_token_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 2.081642,
+          "sharpen_enabled": true,
+          "slope": 1.134799,
+          "theoretical_routed_bounds": [
+            0.189031,
+            0.999471
+          ]
+        }
+      },
+      "heldout_calib_eval": {
+        "aux": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 192,
+          "platt_after": {
+            "brier": 0.115597,
+            "ece": 0.09329,
+            "nll": 0.674578
+          },
+          "raw_before": {
+            "brier": 0.10948,
+            "ece": 0.054076,
+            "nll": 0.661044
+          },
+          "routed_after": {
+            "brier": 0.131234,
+            "ece": 0.161982,
+            "nll": 0.725771
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 1.55883
+        },
+        "aux_token": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_bags": 192,
+          "platt_after": {
+            "brier": 0.119067,
+            "ece": 0.097317,
+            "nll": 0.682022
+          },
+          "raw_before": {
+            "brier": 0.112743,
+            "ece": 0.070761,
+            "nll": 0.667828
+          },
+          "routed_after": {
+            "brier": 0.122431,
+            "ece": 0.119245,
+            "nll": 0.693641
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated"
+        },
+        "peer": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 640,
+          "platt_after": {
+            "brier": 0.118779,
+            "ece": 0.025387,
+            "nll": 0.343862
+          },
+          "raw_before": {
+            "brier": 0.119839,
+            "ece": 0.084849,
+            "nll": 0.355443
+          },
+          "routed_after": {
+            "brier": 0.118779,
+            "ece": 0.025387,
+            "nll": 0.343862
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 5.393889
+        },
+        "rgb": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 256,
+          "platt_after": {
+            "brier": 0.073811,
+            "ece": 0.059513,
+            "nll": 0.498022
+          },
+          "raw_before": {
+            "brier": 0.075419,
+            "ece": 0.069191,
+            "nll": 0.503845
+          },
+          "routed_after": {
+            "brier": 0.140443,
+            "ece": 0.236324,
+            "nll": 0.738321
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 3.422129
+        },
+        "rgb_token": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_bags": 256,
+          "platt_after": {
+            "brier": 0.072504,
+            "ece": 0.072144,
+            "nll": 0.495343
+          },
+          "raw_before": {
+            "brier": 0.072856,
+            "ece": 0.068677,
+            "nll": 0.497033
+          },
+          "routed_after": {
+            "brier": 0.12013,
+            "ece": 0.204752,
+            "nll": 0.612688
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated"
+        },
+        "wake_router": {
+          "all_fault_false_wake_rate": 0.039062,
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "clean_floor_block_rate": 0.0,
+          "clean_wake_rate": 0.171875,
+          "degraded_floor_block_rate": 0.0,
+          "degraded_wake_rate": 0.880208,
+          "effective_aux_safety_floor": 0.14520158,
+          "feat_fault_false_wake_rate": 0.0,
+          "n_eval_samples": 64,
+          "raw_fault_false_wake_rate": 0.078125,
+          "tau_utility": 0.2408
+        }
+      },
+      "heldout_wake_eval": {
+        "all_fault_false_wake_rate": 0.039062,
+        "calibration_scope": "heldout_group_disjoint_calib_eval",
+        "clean_floor_block_rate": 0.0,
+        "clean_wake_rate": 0.171875,
+        "degraded_floor_block_rate": 0.0,
+        "degraded_wake_rate": 0.880208,
+        "effective_aux_safety_floor": 0.14520158,
+        "feat_fault_false_wake_rate": 0.0,
+        "n_eval_samples": 64,
+        "raw_fault_false_wake_rate": 0.078125,
+        "tau_utility": 0.2408
+      },
+      "n_adapt": 240,
+      "n_calib": 64,
+      "n_calib_eval": 64,
+      "native_rgb_rms": 0.370432,
+      "scene_group_disjoint": true,
+      "split_granularity": "external_scene_group_disjoint",
+      "tau_utility": 0.24079956114292145,
+      "tau_wake": 0.7153353095054626,
+      "three_way_group_disjoint": true,
+      "threshold_fit_scope": "external_calib_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    },
+    "2": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 480,
+        "active_regime_histogram": {
+          "clean_concordant": 159,
+          "dark_low_light_rgb": 99,
+          "local_glare_rgb": 122,
+          "whiteout_glare_fog_rgb": 100
+        },
+        "adapter_training_mode": "concordant_detached_shell",
+        "detached_shell_epochs": 1,
+        "detached_shell_micro_steps": 240,
+        "fault_or_conflict_adapter_micro_steps": 0,
+        "mixed_dream_micro_steps": 0,
+        "reliability_head_total_params": 749,
+        "shell_regime_histogram": {
+          "clean_concordant": 65,
+          "dark_low_light_rgb": 54,
+          "local_glare_rgb": 74,
+          "whiteout_glare_fog_rgb": 47
+        },
+        "shell_stop_grad_verified": true,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "concordant_detached_shell",
+      "applied": true,
+      "aux_safety_floor_mode": "anchor_relative",
+      "aux_safety_floor_ratio": 0.39772727,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 145,
+        "aux_token_head": 145,
+        "ortho_slot": 262144,
+        "peer_head": 97,
+        "rgb_head": 145,
+        "rgb_token_head": 217
+      },
+      "calibration_anchor_mode": "self_clean_ref",
+      "calibration_pool_mode": "external_disjoint_train_bags",
+      "descriptor_schema": {
+        "aux_token_dim": 4,
+        "peer_agreement_dim": 2,
+        "rgb_token_dim": 7,
+        "stream_intrinsic_dim": 4,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": true
+      },
+      "disjoint_split": true,
+      "effective_aux_safety_floor": 0.34503085,
+      "effective_clean_anchor_for_floor": 0.867506,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "aux_scalar",
+      "heads": {
+        "aux": {
+          "active": true,
+          "after": {
+            "brier": 0.11218,
+            "ece": 0.060144,
+            "nll": 0.540226
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.113843,
+            "ece": 0.047698,
+            "nll": 0.543516
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.867506,
+          "effective_clean_anchor": 0.867506,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": -0.128962,
+          "n_calib_points": 192,
+          "platt_after": {
+            "brier": 0.11218,
+            "ece": 0.060144,
+            "nll": 0.540226
+          },
+          "platt_q05_q95": [
+            0.238134,
+            0.931572
+          ],
+          "raw_before": {
+            "brier": 0.113843,
+            "ece": 0.047698,
+            "nll": 0.543516
+          },
+          "raw_q05_q95": [
+            0.257319,
+            0.943151
+          ],
+          "routed_after": {
+            "brier": 0.163085,
+            "ece": 0.212664,
+            "nll": 0.726128
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.067805,
+            0.975984
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 3.333521,
+          "sharpen_enabled": true,
+          "slope": 0.975496,
+          "theoretical_routed_bounds": [
+            0.067805,
+            0.998306
+          ]
+        },
+        "aux_token": {
+          "active": true,
+          "after": {
+            "brier": 0.148443,
+            "ece": 0.017645,
+            "nll": 0.625653
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.151473,
+            "ece": 0.066046,
+            "nll": 0.632271
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.651863,
+          "effective_clean_anchor": 0.651863,
+          "fit_platt": true,
+          "granularity": "token_via_bag_mean_bce",
+          "input_descriptor_dim": 4,
+          "intercept": -0.171494,
+          "n_calib_bags": 192,
+          "n_eval_tokens": 12288,
+          "platt_after": {
+            "brier": 0.148443,
+            "ece": 0.017645,
+            "nll": 0.625653
+          },
+          "platt_q05_q95": [
+            0.230527,
+            0.778302
+          ],
+          "raw_before": {
+            "brier": 0.151473,
+            "ece": 0.066046,
+            "nll": 0.632271
+          },
+          "raw_q05_q95": [
+            0.253516,
+            0.816218
+          ],
+          "routed_after": {
+            "brier": 0.162165,
+            "ece": 0.089612,
+            "nll": 0.729088
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.020377,
+            0.900126
+          ],
+          "score_semantics": "bag_calibrated_token_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 4.735159,
+          "sharpen_enabled": true,
+          "slope": 0.957313,
+          "theoretical_routed_bounds": [
+            0.020377,
+            0.994102
+          ]
+        },
+        "peer": {
+          "active": true,
+          "after": {
+            "brier": 0.106562,
+            "ece": 0.093182,
+            "nll": 0.320475
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.112865,
+            "ece": 0.133348,
+            "nll": 0.341277
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.88,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 2,
+          "intercept": -0.009456,
+          "n_calib_points": 640,
+          "platt_after": {
+            "brier": 0.106562,
+            "ece": 0.093182,
+            "nll": 0.320475
+          },
+          "platt_q05_q95": [
+            0.000107,
+            0.458993
+          ],
+          "raw_before": {
+            "brier": 0.112865,
+            "ece": 0.133348,
+            "nll": 0.341277
+          },
+          "raw_q05_q95": [
+            0.001395,
+            0.472147
+          ],
+          "routed_after": {
+            "brier": 0.106562,
+            "ece": 0.093271,
+            "nll": 0.320564
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.001,
+            0.458993
+          ],
+          "score_semantics": "peer_agreement_score",
+          "sdpa_log_bias_q05_q95_span_nats": 7.661294,
+          "sharpen_enabled": false,
+          "slope": 1.389267,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "rgb": {
+          "active": true,
+          "after": {
+            "brier": 0.09691,
+            "ece": 0.054774,
+            "nll": 0.539518
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.096969,
+            "ece": 0.060393,
+            "nll": 0.539669
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.867953,
+          "effective_clean_anchor": 0.867953,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": -0.02792,
+          "n_calib_points": 256,
+          "platt_after": {
+            "brier": 0.09691,
+            "ece": 0.054774,
+            "nll": 0.539518
+          },
+          "platt_q05_q95": [
+            0.229848,
+            0.921448
+          ],
+          "raw_before": {
+            "brier": 0.096969,
+            "ece": 0.060393,
+            "nll": 0.539669
+          },
+          "raw_q05_q95": [
+            0.23395,
+            0.924171
+          ],
+          "routed_after": {
+            "brier": 0.156765,
+            "ece": 0.203432,
+            "nll": 0.751759
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.068051,
+            0.965476
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 3.315455,
+          "sharpen_enabled": true,
+          "slope": 0.995878,
+          "theoretical_routed_bounds": [
+            0.068051,
+            0.998313
+          ]
+        },
+        "rgb_token": {
+          "active": true,
+          "after": {
+            "brier": 0.102053,
+            "ece": 0.058219,
+            "nll": 0.549413
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.102859,
+            "ece": 0.064989,
+            "nll": 0.550741
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.902811,
+          "effective_clean_anchor": 0.902811,
+          "fit_platt": true,
+          "granularity": "token_via_bag_mean_bce",
+          "input_descriptor_dim": 7,
+          "intercept": -0.075789,
+          "n_calib_bags": 256,
+          "n_eval_tokens": 16384,
+          "platt_after": {
+            "brier": 0.102053,
+            "ece": 0.058219,
+            "nll": 0.549413
+          },
+          "platt_q05_q95": [
+            0.105158,
+            0.997663
+          ],
+          "raw_before": {
+            "brier": 0.102859,
+            "ece": 0.064989,
+            "nll": 0.550741
+          },
+          "raw_q05_q95": [
+            0.122521,
+            0.997115
+          ],
+          "routed_after": {
+            "brier": 0.137927,
+            "ece": 0.203535,
+            "nll": 0.650929
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.093541,
+            0.998806
+          ],
+          "score_semantics": "bag_calibrated_token_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 2.960196,
+          "sharpen_enabled": true,
+          "slope": 1.049081,
+          "theoretical_routed_bounds": [
+            0.093541,
+            0.998806
+          ]
+        }
+      },
+      "heldout_calib_eval": {
+        "aux": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 192,
+          "platt_after": {
+            "brier": 0.110437,
+            "ece": 0.102718,
+            "nll": 0.559801
+          },
+          "raw_before": {
+            "brier": 0.112499,
+            "ece": 0.10544,
+            "nll": 0.563395
+          },
+          "routed_after": {
+            "brier": 0.142635,
+            "ece": 0.197422,
+            "nll": 0.733606
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 3.352729
+        },
+        "aux_token": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_bags": 192,
+          "platt_after": {
+            "brier": 0.157508,
+            "ece": 0.057538,
+            "nll": 0.668237
+          },
+          "raw_before": {
+            "brier": 0.159888,
+            "ece": 0.086874,
+            "nll": 0.673003
+          },
+          "routed_after": {
+            "brier": 0.186028,
+            "ece": 0.127019,
+            "nll": 0.84745
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated"
+        },
+        "peer": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 640,
+          "platt_after": {
+            "brier": 0.105336,
+            "ece": 0.121956,
+            "nll": 0.318368
+          },
+          "raw_before": {
+            "brier": 0.112103,
+            "ece": 0.14181,
+            "nll": 0.340031
+          },
+          "routed_after": {
+            "brier": 0.105336,
+            "ece": 0.122044,
+            "nll": 0.318457
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 7.659132
+        },
+        "rgb": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 256,
+          "platt_after": {
+            "brier": 0.096488,
+            "ece": 0.068927,
+            "nll": 0.560574
+          },
+          "raw_before": {
+            "brier": 0.097046,
+            "ece": 0.075976,
+            "nll": 0.562078
+          },
+          "routed_after": {
+            "brier": 0.122212,
+            "ece": 0.166813,
+            "nll": 0.680315
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 3.341479
+        },
+        "rgb_token": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_bags": 256,
+          "platt_after": {
+            "brier": 0.10154,
+            "ece": 0.095521,
+            "nll": 0.567583
+          },
+          "raw_before": {
+            "brier": 0.103378,
+            "ece": 0.09429,
+            "nll": 0.571274
+          },
+          "routed_after": {
+            "brier": 0.115507,
+            "ece": 0.164665,
+            "nll": 0.622191
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated"
+        },
+        "wake_router": {
+          "all_fault_false_wake_rate": 0.0,
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "clean_floor_block_rate": 0.109375,
+          "clean_wake_rate": 0.0,
+          "degraded_floor_block_rate": 0.088542,
+          "degraded_wake_rate": 0.666667,
+          "effective_aux_safety_floor": 0.34503085,
+          "feat_fault_false_wake_rate": 0.0,
+          "n_eval_samples": 64,
+          "raw_fault_false_wake_rate": 0.0,
+          "tau_utility": 0.766635
+        }
+      },
+      "heldout_wake_eval": {
+        "all_fault_false_wake_rate": 0.0,
+        "calibration_scope": "heldout_group_disjoint_calib_eval",
+        "clean_floor_block_rate": 0.109375,
+        "clean_wake_rate": 0.0,
+        "degraded_floor_block_rate": 0.088542,
+        "degraded_wake_rate": 0.666667,
+        "effective_aux_safety_floor": 0.34503085,
+        "feat_fault_false_wake_rate": 0.0,
+        "n_eval_samples": 64,
+        "raw_fault_false_wake_rate": 0.0,
+        "tau_utility": 0.766635
+      },
+      "n_adapt": 240,
+      "n_calib": 64,
+      "n_calib_eval": 64,
+      "native_rgb_rms": 0.365747,
+      "scene_group_disjoint": true,
+      "split_granularity": "external_scene_group_disjoint",
+      "tau_utility": 0.7666351795196533,
+      "tau_wake": 0.6141341328620911,
+      "three_way_group_disjoint": true,
+      "threshold_fit_scope": "external_calib_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    }
+  },
+  "M1_stream": {
+    "1": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 480,
+        "active_regime_histogram": {
+          "clean_concordant": 159,
+          "dark_low_light_rgb": 99,
+          "local_glare_rgb": 122,
+          "whiteout_glare_fog_rgb": 100
+        },
+        "adapter_training_mode": "concordant_detached_shell",
+        "detached_shell_epochs": 1,
+        "detached_shell_micro_steps": 240,
+        "fault_or_conflict_adapter_micro_steps": 0,
+        "mixed_dream_micro_steps": 0,
+        "reliability_head_total_params": 387,
+        "shell_regime_histogram": {
+          "clean_concordant": 65,
+          "dark_low_light_rgb": 54,
+          "local_glare_rgb": 74,
+          "whiteout_glare_fog_rgb": 47
+        },
+        "shell_stop_grad_verified": true,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "concordant_detached_shell",
+      "applied": true,
+      "aux_safety_floor_mode": "anchor_relative",
+      "aux_safety_floor_ratio": 0.39772727,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 145,
+        "aux_token_head": 0,
+        "ortho_slot": 262144,
+        "peer_head": 97,
+        "rgb_head": 145,
+        "rgb_token_head": 0
+      },
+      "calibration_anchor_mode": "self_clean_ref",
+      "calibration_pool_mode": "external_disjoint_train_bags",
+      "descriptor_schema": {
+        "aux_token_dim": 0,
+        "peer_agreement_dim": 2,
+        "rgb_token_dim": 0,
+        "stream_intrinsic_dim": 4,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": false
+      },
+      "disjoint_split": true,
+      "effective_aux_safety_floor": 0.16046108,
+      "effective_clean_anchor_for_floor": 0.403445,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "aux_scalar",
+      "heads": {
+        "aux": {
+          "active": true,
+          "after": {
+            "brier": 0.08268,
+            "ece": 0.030551,
+            "nll": 0.631837
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.083373,
+            "ece": 0.04179,
+            "nll": 0.633195
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.403445,
+          "effective_clean_anchor": 0.403445,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": -0.086145,
+          "n_calib_points": 192,
+          "platt_after": {
+            "brier": 0.08268,
+            "ece": 0.030551,
+            "nll": 0.631837
+          },
+          "platt_q05_q95": [
+            0.266087,
+            0.423639
+          ],
+          "raw_before": {
+            "brier": 0.083373,
+            "ece": 0.04179,
+            "nll": 0.633195
+          },
+          "raw_q05_q95": [
+            0.272271,
+            0.441575
+          ],
+          "routed_after": {
+            "brier": 0.097339,
+            "ece": 0.117686,
+            "nll": 0.677934
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.124584,
+            0.454394
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 1.617478,
+          "sharpen_enabled": true,
+          "slope": 0.944353,
+          "theoretical_routed_bounds": [
+            0.007457,
+            0.983839
+          ]
+        },
+        "aux_token": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "peer": {
+          "active": true,
+          "after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.119654,
+            "ece": 0.098076,
+            "nll": 0.354727
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.88,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 2,
+          "intercept": 0.01661,
+          "n_calib_points": 640,
+          "platt_after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "platt_q05_q95": [
+            0.004991,
+            0.382435
+          ],
+          "raw_before": {
+            "brier": 0.119654,
+            "ece": 0.098076,
+            "nll": 0.354727
+          },
+          "raw_q05_q95": [
+            0.014981,
+            0.403537
+          ],
+          "routed_after": {
+            "brier": 0.118642,
+            "ece": 0.026954,
+            "nll": 0.343252
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.004991,
+            0.382435
+          ],
+          "score_semantics": "peer_agreement_score",
+          "sdpa_log_bias_q05_q95_span_nats": 5.423573,
+          "sharpen_enabled": false,
+          "slope": 1.268945,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "rgb": {
+          "active": true,
+          "after": {
+            "brier": 0.082884,
+            "ece": 0.036755,
+            "nll": 0.528325
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.083622,
+            "ece": 0.050357,
+            "nll": 0.529831
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.857007,
+          "effective_clean_anchor": 0.857007,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": 0.059703,
+          "n_calib_points": 256,
+          "platt_after": {
+            "brier": 0.082884,
+            "ece": 0.036755,
+            "nll": 0.528325
+          },
+          "platt_q05_q95": [
+            0.230617,
+            0.917331
+          ],
+          "raw_before": {
+            "brier": 0.083622,
+            "ece": 0.050357,
+            "nll": 0.529831
+          },
+          "raw_q05_q95": [
+            0.233595,
+            0.900707
+          ],
+          "routed_after": {
+            "brier": 0.13934,
+            "ece": 0.206197,
+            "nll": 0.730498
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.062424,
+            0.965455
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 3.423313,
+          "sharpen_enabled": true,
+          "slope": 1.064312,
+          "theoretical_routed_bounds": [
+            0.062424,
+            0.99815
+          ]
+        },
+        "rgb_token": {
+          "active": false,
+          "sharpen_enabled": false
+        }
+      },
+      "heldout_calib_eval": {
+        "aux": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 192,
+          "platt_after": {
+            "brier": 0.079873,
+            "ece": 0.045673,
+            "nll": 0.629714
+          },
+          "raw_before": {
+            "brier": 0.079798,
+            "ece": 0.040843,
+            "nll": 0.629602
+          },
+          "routed_after": {
+            "brier": 0.087969,
+            "ece": 0.081944,
+            "nll": 0.659835
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 1.611848
+        },
+        "peer": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 640,
+          "platt_after": {
+            "brier": 0.118779,
+            "ece": 0.025387,
+            "nll": 0.343862
+          },
+          "raw_before": {
+            "brier": 0.119839,
+            "ece": 0.084849,
+            "nll": 0.355443
+          },
+          "routed_after": {
+            "brier": 0.118779,
+            "ece": 0.025387,
+            "nll": 0.343862
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 5.393889
+        },
+        "rgb": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 256,
+          "platt_after": {
+            "brier": 0.073811,
+            "ece": 0.059513,
+            "nll": 0.498022
+          },
+          "raw_before": {
+            "brier": 0.075419,
+            "ece": 0.069191,
+            "nll": 0.503845
+          },
+          "routed_after": {
+            "brier": 0.140443,
+            "ece": 0.236324,
+            "nll": 0.738321
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 3.422129
+        },
+        "wake_router": {
+          "all_fault_false_wake_rate": 0.023438,
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "clean_floor_block_rate": 0.0,
+          "clean_wake_rate": 0.171875,
+          "degraded_floor_block_rate": 0.0,
+          "degraded_wake_rate": 0.864583,
+          "effective_aux_safety_floor": 0.16046108,
+          "feat_fault_false_wake_rate": 0.0,
+          "n_eval_samples": 64,
+          "raw_fault_false_wake_rate": 0.046875,
+          "tau_utility": 0.303761
+        }
+      },
+      "heldout_wake_eval": {
+        "all_fault_false_wake_rate": 0.023438,
+        "calibration_scope": "heldout_group_disjoint_calib_eval",
+        "clean_floor_block_rate": 0.0,
+        "clean_wake_rate": 0.171875,
+        "degraded_floor_block_rate": 0.0,
+        "degraded_wake_rate": 0.864583,
+        "effective_aux_safety_floor": 0.16046108,
+        "feat_fault_false_wake_rate": 0.0,
+        "n_eval_samples": 64,
+        "raw_fault_false_wake_rate": 0.046875,
+        "tau_utility": 0.303761
+      },
+      "n_adapt": 240,
+      "n_calib": 64,
+      "n_calib_eval": 64,
+      "native_rgb_rms": 0.370432,
+      "scene_group_disjoint": true,
+      "split_granularity": "external_scene_group_disjoint",
+      "tau_utility": 0.30376091599464417,
+      "tau_wake": 0.8025290369987488,
+      "three_way_group_disjoint": true,
+      "threshold_fit_scope": "external_calib_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    },
+    "2": {
+      "adapter_gradient_isolation": {
+        "active_concordant_micro_steps": 480,
+        "active_regime_histogram": {
+          "clean_concordant": 159,
+          "dark_low_light_rgb": 99,
+          "local_glare_rgb": 122,
+          "whiteout_glare_fog_rgb": 100
+        },
+        "adapter_training_mode": "concordant_detached_shell",
+        "detached_shell_epochs": 1,
+        "detached_shell_micro_steps": 240,
+        "fault_or_conflict_adapter_micro_steps": 0,
+        "mixed_dream_micro_steps": 0,
+        "reliability_head_total_params": 387,
+        "shell_regime_histogram": {
+          "clean_concordant": 65,
+          "dark_low_light_rgb": 54,
+          "local_glare_rgb": 74,
+          "whiteout_glare_fog_rgb": 47
+        },
+        "shell_stop_grad_verified": true,
+        "trunk_slot_max_abs_drift_during_shell_fit": 0.0
+      },
+      "adapter_training_mode": "concordant_detached_shell",
+      "applied": true,
+      "aux_safety_floor_mode": "anchor_relative",
+      "aux_safety_floor_ratio": 0.39772727,
+      "branch_param_counts": {
+        "adapter": 802818,
+        "aux_head": 145,
+        "aux_token_head": 0,
+        "ortho_slot": 262144,
+        "peer_head": 97,
+        "rgb_head": 145,
+        "rgb_token_head": 0
+      },
+      "calibration_anchor_mode": "self_clean_ref",
+      "calibration_pool_mode": "external_disjoint_train_bags",
+      "descriptor_schema": {
+        "aux_token_dim": 0,
+        "peer_agreement_dim": 2,
+        "rgb_token_dim": 0,
+        "stream_intrinsic_dim": 4,
+        "use_patch_physics_aux": false,
+        "use_patch_physics_rgb": false
+      },
+      "disjoint_split": true,
+      "effective_aux_safety_floor": 0.33780906,
+      "effective_clean_anchor_for_floor": 0.849348,
+      "external_calib_pool_received": true,
+      "floor_anchor_head": "aux_scalar",
+      "heads": {
+        "aux": {
+          "active": true,
+          "after": {
+            "brier": 0.116629,
+            "ece": 0.057232,
+            "nll": 0.555226
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.118899,
+            "ece": 0.060817,
+            "nll": 0.560557
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.849348,
+          "effective_clean_anchor": 0.849348,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": -0.149989,
+          "n_calib_points": 192,
+          "platt_after": {
+            "brier": 0.116629,
+            "ece": 0.057232,
+            "nll": 0.555226
+          },
+          "platt_q05_q95": [
+            0.241583,
+            0.917359
+          ],
+          "raw_before": {
+            "brier": 0.118899,
+            "ece": 0.060817,
+            "nll": 0.560557
+          },
+          "raw_q05_q95": [
+            0.256051,
+            0.939543
+          ],
+          "routed_after": {
+            "brier": 0.167798,
+            "ece": 0.209237,
+            "nll": 0.751952
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.058939,
+            0.968257
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 3.498737,
+          "sharpen_enabled": true,
+          "slope": 0.931968,
+          "theoretical_routed_bounds": [
+            0.058939,
+            0.998033
+          ]
+        },
+        "aux_token": {
+          "active": false,
+          "sharpen_enabled": false
+        },
+        "peer": {
+          "active": true,
+          "after": {
+            "brier": 0.106562,
+            "ece": 0.093182,
+            "nll": 0.320475
+          },
+          "anchor_mode": "none",
+          "before": {
+            "brier": 0.112865,
+            "ece": 0.133348,
+            "nll": 0.341277
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "unsharpened_platt_only",
+          "clean_ref_q": 0.88,
+          "effective_clean_anchor": 0.88,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 2,
+          "intercept": -0.009456,
+          "n_calib_points": 640,
+          "platt_after": {
+            "brier": 0.106562,
+            "ece": 0.093182,
+            "nll": 0.320475
+          },
+          "platt_q05_q95": [
+            0.000107,
+            0.458993
+          ],
+          "raw_before": {
+            "brier": 0.112865,
+            "ece": 0.133348,
+            "nll": 0.341277
+          },
+          "raw_q05_q95": [
+            0.001395,
+            0.472147
+          ],
+          "routed_after": {
+            "brier": 0.106562,
+            "ece": 0.093271,
+            "nll": 0.320564
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.001,
+            0.458993
+          ],
+          "score_semantics": "peer_agreement_score",
+          "sdpa_log_bias_q05_q95_span_nats": 7.661294,
+          "sharpen_enabled": false,
+          "slope": 1.389267,
+          "theoretical_routed_bounds": [
+            0.001,
+            1.0
+          ]
+        },
+        "rgb": {
+          "active": true,
+          "after": {
+            "brier": 0.09691,
+            "ece": 0.054774,
+            "nll": 0.539518
+          },
+          "anchor_mode": "self_clean_ref",
+          "before": {
+            "brier": 0.096969,
+            "ece": 0.060393,
+            "nll": 0.539669
+          },
+          "calibration_scope": "external_bag_disjoint_calib_fit_diagnostic",
+          "clean_anchor_source": "self_clean_ref_median",
+          "clean_ref_q": 0.867953,
+          "effective_clean_anchor": 0.867953,
+          "fit_platt": true,
+          "granularity": "stream_scalar",
+          "input_descriptor_dim": 4,
+          "intercept": -0.02792,
+          "n_calib_points": 256,
+          "platt_after": {
+            "brier": 0.09691,
+            "ece": 0.054774,
+            "nll": 0.539518
+          },
+          "platt_q05_q95": [
+            0.229848,
+            0.921448
+          ],
+          "raw_before": {
+            "brier": 0.096969,
+            "ece": 0.060393,
+            "nll": 0.539669
+          },
+          "raw_q05_q95": [
+            0.23395,
+            0.924171
+          ],
+          "routed_after": {
+            "brier": 0.156765,
+            "ece": 0.203432,
+            "nll": 0.751759
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "routed_q05_q95": [
+            0.068051,
+            0.965476
+          ],
+          "score_semantics": "outcome_proxy_routing_score",
+          "sdpa_log_bias_q05_q95_span_nats": 3.315455,
+          "sharpen_enabled": true,
+          "slope": 0.995878,
+          "theoretical_routed_bounds": [
+            0.068051,
+            0.998313
+          ]
+        },
+        "rgb_token": {
+          "active": false,
+          "sharpen_enabled": false
+        }
+      },
+      "heldout_calib_eval": {
+        "aux": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 192,
+          "platt_after": {
+            "brier": 0.11344,
+            "ece": 0.090157,
+            "nll": 0.570521
+          },
+          "raw_before": {
+            "brier": 0.116462,
+            "ece": 0.106088,
+            "nll": 0.577362
+          },
+          "routed_after": {
+            "brier": 0.149845,
+            "ece": 0.205651,
+            "nll": 0.768871
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 3.523727
+        },
+        "peer": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 640,
+          "platt_after": {
+            "brier": 0.105336,
+            "ece": 0.121956,
+            "nll": 0.318368
+          },
+          "raw_before": {
+            "brier": 0.112103,
+            "ece": 0.14181,
+            "nll": 0.340031
+          },
+          "routed_after": {
+            "brier": 0.105336,
+            "ece": 0.122044,
+            "nll": 0.318457
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 7.659132
+        },
+        "rgb": {
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "n_eval_points": 256,
+          "platt_after": {
+            "brier": 0.096488,
+            "ece": 0.068927,
+            "nll": 0.560574
+          },
+          "raw_before": {
+            "brier": 0.097046,
+            "ece": 0.075976,
+            "nll": 0.562078
+          },
+          "routed_after": {
+            "brier": 0.122212,
+            "ece": 0.166813,
+            "nll": 0.680315
+          },
+          "routed_metrics_semantics": "routing_strength_diagnostic_not_probability_calibrated",
+          "sdpa_log_bias_q05_q95_span_nats": 3.341479
+        },
+        "wake_router": {
+          "all_fault_false_wake_rate": 0.0,
+          "calibration_scope": "heldout_group_disjoint_calib_eval",
+          "clean_floor_block_rate": 0.109375,
+          "clean_wake_rate": 0.015625,
+          "degraded_floor_block_rate": 0.083333,
+          "degraded_wake_rate": 0.666667,
+          "effective_aux_safety_floor": 0.33780906,
+          "feat_fault_false_wake_rate": 0.0,
+          "n_eval_samples": 64,
+          "raw_fault_false_wake_rate": 0.0,
+          "tau_utility": 0.73829
+        }
+      },
+      "heldout_wake_eval": {
+        "all_fault_false_wake_rate": 0.0,
+        "calibration_scope": "heldout_group_disjoint_calib_eval",
+        "clean_floor_block_rate": 0.109375,
+        "clean_wake_rate": 0.015625,
+        "degraded_floor_block_rate": 0.083333,
+        "degraded_wake_rate": 0.666667,
+        "effective_aux_safety_floor": 0.33780906,
+        "feat_fault_false_wake_rate": 0.0,
+        "n_eval_samples": 64,
+        "raw_fault_false_wake_rate": 0.0,
+        "tau_utility": 0.73829
+      },
+      "n_adapt": 240,
+      "n_calib": 64,
+      "n_calib_eval": 64,
+      "native_rgb_rms": 0.365747,
+      "scene_group_disjoint": true,
+      "split_granularity": "external_scene_group_disjoint",
+      "tau_utility": 0.7382896542549133,
+      "tau_wake": 0.5930083394050598,
+      "three_way_group_disjoint": true,
+      "threshold_fit_scope": "external_calib_rows_clean_concordant",
+      "wake_need_mode": "global_mean"
+    }
+  }
+}

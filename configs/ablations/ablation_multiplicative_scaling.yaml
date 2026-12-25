@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_multiplicative_scaling.yaml
+method:
+  log_reliability:
+    routing_mode: multiplicative_embed

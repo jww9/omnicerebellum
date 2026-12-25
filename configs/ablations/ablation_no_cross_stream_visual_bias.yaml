@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_no_cross_stream_visual_bias.yaml
+method:
+  log_reliability:
+    bias_cross_stream_visual: false

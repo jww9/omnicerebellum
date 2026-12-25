@@ -1,0 +1,159 @@
+{
+  "n_bags": 20,
+  "exact_bag_sign_flips": 1048576,
+  "n_scenes": 128,
+  "mc_scene_sign_flips": 50000,
+  "bag_frame_counts": {
+    "065938c2750be7ee13b913600a77d741c96ea19f6eb8ada84cc1125a5aca8722": 3,
+    "09ceca647b4af15f445e4c412588f09df878d816520f129489d2f9d15e0215fd": 5,
+    "0bb2ca3524bb59dfc8725b872804aca424ee9f355aae3d8f1afea7d364324f52": 6,
+    "1e01700233891f651af17a9bc62e5578370b31be0a0c3e0a17bc575cf06ec863": 7,
+    "24627458943ce55c9f132df0cd780550221468656728f0cef845314601411952": 7,
+    "2a1b05b0c774658dc211f85de1d240d90d9aefb88f9ba819a167e113e79de243": 7,
+    "46449b70279f433e1a8e894a66826f6c0902af02d5953b365eb0abb90cba7320": 7,
+    "47aab67518b95daff39c765d046d48340a60322a6ae4df886ca397c5a6d5c7d8": 8,
+    "4d572a655772a0830bb088c115a9d0a24ed7e4317eef869c96186f6ac6a65cad": 4,
+    "5bbd850aaf26b846b0fcf9df39e18b835e8cf692291344feb718b67905cb4641": 8,
+    "68f0590f85202cd82c510197a7b06df3917ae8ec0e90966ad4e41402862c6aa3": 8,
+    "8197c55423900603b77faab48e3fab9f7be96199e9405904a9b7d065bd55278c": 5,
+    "88848783c04da56b908739888213e72fad96cff2446648ce60301ac6a992838d": 8,
+    "9c723268071a3e020db6023e08f4336d6ca2dc1a8e3a8c05dc1213f2134a6798": 5,
+    "a19758d8d11cd80dda8861333a87df54a99d7c76bea68121ab1d0489228a6877": 7,
+    "a7f111a9b86e6fd73ab1709d0f6b68891a8ea8e0a884483688a9a0af7033a67b": 4,
+    "af6f3e8593a9a45c7ce10d0f3a700ce56c36eb0bc74491e47bbd3cfd056087aa": 7,
+    "c9dc607b6946050e010c29d7f1c0dbaf1293abd4c653284c5f9db7dd81c86565": 7,
+    "dba17df836055df62c1e1a1d2f56d58118f022716f5a691dc91f35c853481b00": 8,
+    "eba7eecf9354f093e33fa646363bed983e6bc641a2263f2d79db2c0479e73a76": 7
+  },
+  "primary_endpoints": [
+    "M1_vs_B5_P2F_3S_degraded",
+    "M1_stream_vs_B5_P2F_3S_degraded"
+  ],
+  "secondary_holm_family": [
+    "M1_vs_B5_P2F_3S_dark",
+    "M1_vs_B5_P2F_3S_glare",
+    "M1_vs_B5_P2F_3S_fault",
+    "M1_vs_B3_s2_dark_fixed",
+    "M1_fixed_budget_swap_drop",
+    "M1_s1_spatial_token_perm_drop"
+  ],
+  "contrasts_3seed": {
+    "M1_vs_B0_3S_degraded": {
+      "frame_weighted_diff": 0.360243,
+      "equal_bag_weighted_diff": 0.368591,
+      "exact_bag_signflip_p_frame_weighted": 4e-06,
+      "exact_bag_signflip_p_equal_bag": 4e-06,
+      "mc_scene_signflip_p": 2e-05
+    },
+    "M1_vs_B5_P2F_3S_degraded": {
+      "frame_weighted_diff": 0.096354,
+      "equal_bag_weighted_diff": 0.102877,
+      "exact_bag_signflip_p_frame_weighted": 0.004143,
+      "exact_bag_signflip_p_equal_bag": 0.002277,
+      "mc_scene_signflip_p": 4e-05
+    },
+    "M1_stream_vs_B5_P2F_3S_degraded": {
+      "frame_weighted_diff": 0.103299,
+      "equal_bag_weighted_diff": 0.110873,
+      "exact_bag_signflip_p_frame_weighted": 0.000515,
+      "exact_bag_signflip_p_equal_bag": 0.000328,
+      "mc_scene_signflip_p": 6e-05
+    },
+    "M1_vs_B5_P2F_3S_dark": {
+      "frame_weighted_diff": 0.153646,
+      "equal_bag_weighted_diff": 0.159643,
+      "exact_bag_signflip_p_frame_weighted": 0.00106,
+      "exact_bag_signflip_p_equal_bag": 0.000458,
+      "mc_scene_signflip_p": 2e-05,
+      "holm_adjusted_bag_p": 0.0053,
+      "holm_adjusted_scene_p": 0.00012
+    },
+    "M1_vs_B5_P2F_3S_glare": {
+      "frame_weighted_diff": 0.046875,
+      "equal_bag_weighted_diff": 0.053313,
+      "exact_bag_signflip_p_frame_weighted": 0.092773,
+      "exact_bag_signflip_p_equal_bag": 0.053467,
+      "mc_scene_signflip_p": 0.070059,
+      "holm_adjusted_bag_p": 0.149415,
+      "holm_adjusted_scene_p": 0.070059
+    },
+    "M1_vs_B5_P2F_3S_fault": {
+      "frame_weighted_diff": 0.088542,
+      "equal_bag_weighted_diff": 0.095675,
+      "exact_bag_signflip_p_frame_weighted": 0.068214,
+      "exact_bag_signflip_p_equal_bag": 0.037075,
+      "mc_scene_signflip_p": 0.01112,
+      "holm_adjusted_bag_p": 0.149415,
+      "holm_adjusted_scene_p": 0.02622
+    },
+    "M1_vs_B5_P2F_3S_overall": {
+      "frame_weighted_diff": 0.072917,
+      "equal_bag_weighted_diff": 0.077827,
+      "exact_bag_signflip_p_frame_weighted": 0.004272,
+      "exact_bag_signflip_p_equal_bag": 0.002319,
+      "mc_scene_signflip_p": 0.0001
+    },
+    "M1_vs_B3_3S_degraded": {
+      "frame_weighted_diff": -0.015625,
+      "equal_bag_weighted_diff": -0.013069,
+      "exact_bag_signflip_p_frame_weighted": 0.5518,
+      "exact_bag_signflip_p_equal_bag": 0.581961,
+      "mc_scene_signflip_p": 0.418992
+    },
+    "M1_stream_vs_B3_3S_degraded": {
+      "frame_weighted_diff": -0.008681,
+      "equal_bag_weighted_diff": -0.005073,
+      "exact_bag_signflip_p_frame_weighted": 0.66243,
+      "exact_bag_signflip_p_equal_bag": 0.768433,
+      "mc_scene_signflip_p": 0.657007
+    },
+    "M1_vs_B3_s2_dark_fixed": {
+      "frame_weighted_diff": 0.052083,
+      "equal_bag_weighted_diff": 0.042857,
+      "exact_bag_signflip_p_frame_weighted": 0.049805,
+      "exact_bag_signflip_p_equal_bag": 0.077148,
+      "mc_scene_signflip_p": 0.00874,
+      "holm_adjusted_bag_p": 0.149415,
+      "holm_adjusted_scene_p": 0.02622
+    },
+    "M1_vs_M1_stream_3S_degraded": {
+      "frame_weighted_diff": -0.006944,
+      "equal_bag_weighted_diff": -0.007996,
+      "exact_bag_signflip_p_frame_weighted": 0.715019,
+      "exact_bag_signflip_p_equal_bag": 0.667877,
+      "mc_scene_signflip_p": 0.645487
+    },
+    "M1_fixed_budget_swap_drop": {
+      "frame_weighted_diff": 0.110677,
+      "equal_bag_weighted_diff": 0.11127,
+      "exact_bag_signflip_p_frame_weighted": 0.000305,
+      "exact_bag_signflip_p_equal_bag": 0.000454,
+      "mc_scene_signflip_p": 2e-05,
+      "holm_adjusted_bag_p": 0.00183,
+      "holm_adjusted_scene_p": 0.00012
+    },
+    "M1_full_permutation_causal_drop": {
+      "frame_weighted_diff": 0.382813,
+      "equal_bag_weighted_diff": 0.389325,
+      "exact_bag_signflip_p_frame_weighted": 2e-06,
+      "exact_bag_signflip_p_equal_bag": 2e-06,
+      "mc_scene_signflip_p": 2e-05
+    },
+    "M1_s1_spatial_token_perm_drop": {
+      "frame_weighted_diff": 0.0625,
+      "equal_bag_weighted_diff": 0.057321,
+      "exact_bag_signflip_p_frame_weighted": 0.006348,
+      "exact_bag_signflip_p_equal_bag": 0.008789,
+      "mc_scene_signflip_p": 0.00082,
+      "holm_adjusted_bag_p": 0.025392,
+      "holm_adjusted_scene_p": 0.00328
+    },
+    "M1_all_spatial_token_perm_drop": {
+      "frame_weighted_diff": 0.035156,
+      "equal_bag_weighted_diff": 0.030734,
+      "exact_bag_signflip_p_frame_weighted": 0.009521,
+      "exact_bag_signflip_p_equal_bag": 0.026123,
+      "mc_scene_signflip_p": 0.00036
+    }
+  }
+}

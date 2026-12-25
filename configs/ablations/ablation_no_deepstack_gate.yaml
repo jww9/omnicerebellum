@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_no_deepstack_gate.yaml
+method:
+  log_reliability:
+    gate_deepstack_residuals: false

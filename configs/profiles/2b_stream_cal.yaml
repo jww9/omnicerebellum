@@ -1,0 +1,12 @@
+# OmniCerebellum 2B Profile Override: 2b_stream_cal
+method:
+  ortho_graft:
+    spatial_pool_2d: false
+  dormancy:
+    wake_need_mode: "global_mean"
+    weighted_shell_pool: false
+  log_reliability:
+    token_spatial_reliability: false
+    gate_deepstack_tokenwise: false
+    use_patch_physics_rgb: false
+    use_patch_physics_aux: false

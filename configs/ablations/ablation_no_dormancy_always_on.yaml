@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_no_dormancy_always_on.yaml
+method:
+  dormancy:
+    enabled: false

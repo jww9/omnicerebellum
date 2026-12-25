@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_no_patch_physics_rgb.yaml
+method:
+  log_reliability:
+    use_patch_physics_rgb: false

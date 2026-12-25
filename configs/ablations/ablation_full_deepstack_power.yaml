@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_full_deepstack_power.yaml
+method:
+  log_reliability:
+    deepstack_gate_power: 1.0

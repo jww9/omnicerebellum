@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_uniform_shell.yaml
+method:
+  dormancy:
+    weighted_shell_pool: false

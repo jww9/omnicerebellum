@@ -1,0 +1,3 @@
+# OctoSense calibration/training ablation override: ablation_fixed_safety_floor.yaml
+octosense_benchmark:
+  aux_safety_floor_mode: "fixed_absolute"

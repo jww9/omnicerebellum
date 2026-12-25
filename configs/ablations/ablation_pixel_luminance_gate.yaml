@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_pixel_luminance_gate.yaml
+method:
+  log_reliability:
+    routing_mode: pixel_luminance_3line

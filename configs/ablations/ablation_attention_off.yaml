@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_attention_off.yaml
+method:
+  log_reliability:
+    inject_attention: false

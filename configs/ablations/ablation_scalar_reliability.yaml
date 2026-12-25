@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_scalar_reliability.yaml
+method:
+  log_reliability:
+    token_spatial_reliability: false

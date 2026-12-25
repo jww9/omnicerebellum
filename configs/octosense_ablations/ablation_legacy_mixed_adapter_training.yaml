@@ -1,0 +1,3 @@
+# OctoSense calibration/training ablation override: ablation_legacy_mixed_adapter_training.yaml
+octosense_benchmark:
+  adapter_training_mode: "legacy_mixed_dream"

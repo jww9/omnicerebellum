@@ -1,0 +1,4 @@
+# OctoSense calibration/training ablation override: ablation_quartile_wake_need.yaml
+method:
+  dormancy:
+    wake_need_mode: "min_global_q_low"

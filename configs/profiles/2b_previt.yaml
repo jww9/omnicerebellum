@@ -1,0 +1,4 @@
+# OmniCerebellum 2B Profile Override: 2b_previt
+method:
+  dormancy:
+    wake_need_mode: "global_mean"

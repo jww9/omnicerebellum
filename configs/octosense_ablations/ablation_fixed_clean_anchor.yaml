@@ -1,0 +1,3 @@
+# OctoSense calibration/training ablation override: ablation_fixed_clean_anchor.yaml
+octosense_benchmark:
+  calibration_anchor_mode: "fixed_clean_anchor"

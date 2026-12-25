@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_no_ortho_coordinator.yaml
+method:
+  ortho_graft:
+    enabled: false

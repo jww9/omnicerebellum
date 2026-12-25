@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_pool_1d.yaml
+method:
+  ortho_graft:
+    spatial_pool_2d: false

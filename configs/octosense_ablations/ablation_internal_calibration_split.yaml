@@ -1,0 +1,3 @@
+# OctoSense calibration/training ablation override: ablation_internal_calibration_split.yaml
+octosense_benchmark:
+  calibration_pool_mode: "internal_stage_split"

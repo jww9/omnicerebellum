@@ -1,0 +1,7 @@
+# OmniCerebellum 2B Profile Override: 2b_asym
+method:
+  dormancy:
+    wake_need_mode: "global_mean"
+  log_reliability:
+    use_patch_physics_rgb: true
+    use_patch_physics_aux: false

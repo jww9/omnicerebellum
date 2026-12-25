@@ -1,0 +1,50 @@
+OmniCerebellum Non-Commercial Academic Research & Attribution License
+
+Copyright (c) 2026 Jiawei Wang. All Rights Reserved.
+
+This software, its source code, configuration files, and precomputed evaluation
+artifacts (collectively, the "Software") are proprietary to the Copyright Holder.
+All rights not expressly granted herein are strictly reserved by Jiawei Wang.
+
+1. Limited Non-Commercial Academic Grant
+   Subject to strict compliance with all terms of this License, the Copyright
+   Holder grants researchers and reviewers affiliated with accredited academic
+   or non-profit research institutions a limited, non-exclusive, non-transferable,
+   non-sublicensable, revocable license to access and execute the Software
+   solely for:
+   (a) peer review and scientific reproducibility verification; and
+   (b) non-commercial academic research and empirical baseline comparison in
+       scholarly publications.
+
+2. Mandatory Academic Attribution
+   Any academic publication, technical report, thesis, or presentation that uses,
+   evaluates, benchmarks against, or refers to the Software or its evaluation
+   artifacts MUST cite the accompanying OmniCerebellum paper:
+
+     Jiawei Wang, "OmniCerebellum: Adaptive Reliability Routing for Replay-Free
+     Sensor Expansion in Frozen Vision-Language Models," 2026.
+
+3. Strict Restrictions (No Commercial Use, No Redistribution, No Derivatives)
+   Without the prior written permission of Jiawei Wang (JiaweiWang@proton.me),
+   you MAY NOT:
+   (a) use the Software, in whole or in part, for any commercial purpose,
+       corporate internal research/deployment, revenue-generating service, or
+       commercial model training/evaluation;
+   (b) redistribute, publish, mirror, re-host, sublicense, sell, or transfer
+       copies of the Software or any modified version thereof to any third party
+       or public repository; or
+   (c) incorporate, bundle, or adapt any module of the Software into external
+       open-source or proprietary software libraries, frameworks, or products.
+
+4. Termination
+   Any breach of the conditions or restrictions above automatically and
+   immediately terminates the limited license granted under Section 1.
+
+5. Disclaimer of Warranty and Limitation of Liability
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY,
+   WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF,
+   OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.

@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_plain_slot.yaml
+method:
+  ortho_graft:
+    enforce_gram_schmidt_projection: false

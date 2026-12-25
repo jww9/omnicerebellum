@@ -1,0 +1,11 @@
+# OmniCerebellum 2B Profile Override: 2b_sym
+method:
+  dormancy:
+    wake_need_mode: "global_mean"
+  log_reliability:
+    deepstack_gate_power: 1.0
+    use_patch_physics_rgb: false
+    use_patch_physics_aux: false
+    calibration_split_enabled: false
+    routing_sharpen_enabled: false
+    control_arms_share_calibration: false

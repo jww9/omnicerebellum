@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_global_wake_need.yaml
+method:
+  dormancy:
+    wake_need_mode: "global_mean"

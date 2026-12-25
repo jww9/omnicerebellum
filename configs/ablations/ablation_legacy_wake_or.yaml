@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_legacy_wake_or.yaml
+method:
+  dormancy:
+    wake_rule: "legacy_or"

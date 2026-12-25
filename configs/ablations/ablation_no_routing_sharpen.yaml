@@ -1,0 +1,4 @@
+# Single-factor ablation override: ablation_no_routing_sharpen.yaml
+method:
+  log_reliability:
+    routing_sharpen_enabled: false

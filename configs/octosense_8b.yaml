@@ -1,0 +1,252 @@
+# OmniCerebellum 8B Synchronized Tri-Modal Benchmark Configuration (Qwen3-VL-8B-Thinking, OctoSense)
+project:
+  name: "omnicerebellum"
+  seed: 42
+  eval_seeds: [42, 1337, 2027]
+runtime:
+  precision: "bf16"
+  device: "cuda"
+  attn_implementation: "sdpa"
+  gradient_checkpointing: false
+  sliced_target_ce: true
+  output_root: "outputs/runs"
+backbone:
+  active_tier: "main"
+  smoke_model_id: "Qwen/Qwen3-VL-2B-Thinking"
+  main_model_id: "Qwen/Qwen3-VL-8B-Thinking"
+  freeze_vlm_backbone: true
+  aux_encoder_mode: "shared_frozen_vlm_vit"
+  aux_encoder_id: "google/siglip-base-patch16-224"
+  freeze_aux_encoders: true
+method:
+  enabled: true
+  dormancy:
+    enabled: true
+    wake_rule: "fault_safe_utility"
+    wake_need_mode: "global_mean"
+    wake_rgb_token_quantile: 0.25
+    shell_tokens: 4
+    active_tokens: 64
+    weighted_shell_pool: true
+    matryoshka_shell_prob: 0.35
+    rgb_reliability_wake_thresh: 0.60
+    surprise_quantile_calib: 0.90
+    utility_surprise_beta: 0.50
+    aux_safety_floor: 0.35
+    min_utility_wake_thresh: 0.12
+  ortho_graft:
+    enabled: true
+    adapter_rank: 64
+    slot_rank: 32
+    spatial_pool_2d: true
+    adapter_max_attn_mix: 0.50
+    max_log_rms_drift: 0.50
+    freeze_historical_slots: true
+    enforce_gram_schmidt_projection: true
+    absent_sensor_exact_zero_mask: true
+  log_reliability:
+    routing_mode: "sdpa_4d_log_bias"
+    bias_text_queries_only: true
+    bias_cross_stream_visual: true
+    inject_attention: true
+    learned_head: true
+    token_spatial_reliability: true
+    token_gamma: 1.25
+    local_peer_agreement_weight: 0.25
+    gate_deepstack_residuals: true
+    gate_deepstack_tokenwise: true
+    deepstack_gate_power: 0.50
+    use_patch_physics_rgb: true
+    use_patch_physics_aux: false
+    patch_physics_descriptor_dim: 3
+    patch_physics:
+      overexposure_thresh: 0.85
+      contrast_denom_floor: 0.05
+      grad_energy_scale: 0.02
+    calibration_split_enabled: true
+    routing_sharpen_enabled: true
+    control_arms_share_calibration: true
+    calibration:
+      split_fraction: 0.30
+      eval_split_fraction: 0.15
+      min_samples: 2
+      min_mandatory_group_disjoint_samples: 16
+      platt_lr: 0.05
+      platt_steps: 200
+      platt_l2_reg: 0.05
+      platt_min_slope: 0.25
+      platt_max_slope: 8.0
+      ece_bins: 10
+      sharpen_alpha: 2.50
+      clean_anchor: 0.88
+      max_logit_shift: 4.50
+    luminance: {bins: 16, brightness_weight: 0.65, floor: 0.001}
+    outcome: {num_choices: 4, sharpness: 8.0, chance_margin: 0.15, floor: 0.01}
+    heuristic_spike_thresh: 0.42
+    heuristic_fault_precision: 0.02
+    heuristic_clean_precision: 0.92
+    min_descriptor_std: 0.01
+    numerical_eps: 1.0e-6
+    standardize_descriptors: true
+    min_precision_eps: 0.001
+    init_layer_gamma: 1.25
+    ref_span_tokens: 64
+    intrinsic_descriptor_dim: 4
+    token_descriptor_dim: 4
+    peer_descriptor_dim: 2
+    peer_agreement_weight: 0.25
+    feature_descriptor_dim: 6
+  counterfactual_dream:
+    enabled: true
+    replay_buffer_size: 0
+    outcome_contrastive_target: true
+    regime_probs:
+      clean_concordant: 0.20
+      dark_low_light_rgb: 0.15
+      whiteout_glare_fog_rgb: 0.15
+      local_glare_rgb: 0.20
+      raw_sensor_fault_aux: 0.10
+      aux_sensor_fault_shuffle: 0.10
+      cross_modal_conflict: 0.10
+    rel_loss_weight: 0.50
+    token_uniform_anchor_weight: 0.50
+    token_self_contrast_weight: 0.35
+    token_self_contrast_margin: 0.20
+    token_self_contrast_min_target: 0.65
+    token_self_collapse_noise_std: 0.02
+    token_collapse_min_scale: 1.0e-3
+    patch_physics_collapse_high_q: 0.95
+    ortho_reg_weight: 0.05
+    track_conflict: true
+    think_conflict_thresh: 0.35
+training:
+  adapter_lr: 3.0e-4
+  reliability_lr: 3.0e-3
+  weight_decay: 0.01
+  micro_batch_size: 1
+  reliability_steps: 300
+  reliability_weight_decay: 0.001
+  grad_clip_norm: 1.0
+  moddrop_rgb: 0.35
+  moddrop_aux: 0.15
+  blind_drop_rgb: 0.30
+  blind_rgb_precision: 0.02
+  blind_drop_aux: 0.30
+  blind_aux_precision: 0.02
+  spatial_blind_drop_prob: 0.25
+  blind_low_precision_max: 0.18
+  blind_high_precision_min: 0.82
+  conflict_offset: 7
+  query_init_std: 0.02
+  reliability_hidden_dim: 24
+  grad_accum_steps: 4
+  smoke_train_samples_per_stage: 160
+  smoke_eval_samples_per_split: 64
+  smoke_epochs_per_stage: 2
+  full_train_samples_per_stage: 240
+  full_eval_samples_per_split: 128
+  full_epochs_per_stage: 2
+datasets:
+  stage1_depth:
+    hf_id: "anthonytec2/OctoSense"
+    sensor_encoding: "depth_pseudo_normal_3ch"
+    spatially_aligned_with_rgb: true
+  stage2_thermal:
+    hf_id: "anthonytec2/OctoSense"
+    sensor_encoding: "thermal_intensity_3ch"
+    spatially_aligned_with_rgb: false
+octosense_benchmark:
+  hf_id: "anthonytec2/OctoSense"
+  hf_revision: "ba8cd6d897b199104999b1be1ff0dce50ee262e2"
+  platform: "car"
+  min_bag_duration_sec: 35.0
+  candidate_headroom_ratio: 0.25
+  candidate_headroom_min_extra: 8
+  min_bags_per_train_stage: 30
+  min_bags_test_pool: 16
+  max_frames_per_bag: 8
+  min_window_spacing_sec: 4.5
+  max_window_lidar_sync_sec: 0.50
+  min_valid_depth_fraction: 0.015
+  max_rgb_lidar_sync_ms: 15.0
+  max_ir_rgb_sync_ms: 25.0
+  rectify_stereo_alpha: 0.0
+  max_distractor_embed_cos: 0.75
+  max_distractor_keyword_overlap: 14
+  calibration_anchor_mode: "self_clean_ref"
+  calibration_pool_mode: "external_disjoint_train_bags"
+  adapter_training_mode: "concordant_detached_shell"
+  detached_shell_epochs: 1
+  aux_safety_floor_mode: "anchor_relative"
+  external_calib_fit_samples: 64
+  external_calib_eval_samples: 64
+  min_bags_external_calib_split: 12
+  p2f_baseline:
+    budget_tokens: 12
+targets_2b:
+  min_gain_over_multiplicative_b1: 0.10
+  min_gain_over_luminance_3line_b2: 0.08
+  min_permutation_causal_drop: 0.10
+  max_stage1_forgetting_after_stage2: 0.015
+  min_gain_over_isolated_b3_3sensor: 0.04
+  min_dormant_aux_token_reduction: 0.80
+targets_spatial:
+  min_all_degraded_gain_over_b1: 0.10
+  min_local_glare_gain_over_b2: 0.08
+  min_spatial_token_perm_drop: 0.05
+  max_fault_false_wake_rate: 0.15
+  max_all_regime_forgetting: 0.015
+targets_octosense:
+  max_stage1_forgetting_after_stage2: 0.015
+  min_sync_3sensor_gain_over_isolated_b3: 0.04
+  min_sync_3sensor_gain_over_p2f: 0.02
+  min_dormant_aux_token_reduction: 0.75
+  max_fault_false_wake_rate: 0.15
+  min_permutation_causal_drop: 0.10
+probe_gates_s2:
+  max_text_only_acc: 0.36
+  min_native_thermal_gain_over_text: 0.10
+  min_native_thermal_gain_over_mismatch: 0.10
+  min_trained_aux_vs_native_gap: -0.08
+  min_trained_aux_gain_over_mismatch: 0.05
+  min_logrel_gain_over_degraded_rgb: 0.10
+eval:
+  require_verified_groups: true
+  token_mask_pos_thresh: 0.65
+  token_mask_neg_thresh: 0.35
+  attn_bad_region_mask_thresh: 0.50
+data:
+  image_size: [224, 224]
+  depth_percentiles: [2, 98]
+  thermal_percentiles: [1, 99]
+  depth_gradient_gain: 3.0
+  normalization_eps: 1.0e-5
+  min_foreground_fraction: 0.03
+  group_fields: [bag_id, sequence_id, scene_id, video_id, clip_id, drive_id]
+  min_caption_chars: 20
+  max_keyword_overlap: 14
+corruption:
+  dark: {exposure_scale: 0.04, read_noise_std: 0.035, photon_scale: 60.0}
+  glare: {atmospheric_veil: 0.88, contrast_keep: 0.05, bloom_noise_std: 0.015}
+  local_glare:
+    min_area_frac: 0.42
+    max_area_frac: 0.62
+    atmospheric_veil: 0.94
+    contrast_keep: 0.02
+    bloom_sigma_frac: 0.06
+    bloom_noise_std: 0.02
+    num_modes: 5
+    rect_aspect_min: 0.75
+    rect_aspect_max: 1.35
+    rect_side_min: 0.25
+    rect_side_max: 0.92
+    min_spatial_scale_eps: 1.0e-3
+  raw_fault:
+    min_block_frac: 0.35
+    max_block_frac: 0.60
+    dead_fill_value: 0.0
+    spike_prob: 0.18
+    spike_value: 1.0
+    spike_positive_prob: 0.50
+    min_spatial_scale_eps: 1.0e-3
+  fault: {dead_channel_ratio: 0.85, spike_std: 2.5}
